@@ -1,0 +1,99 @@
+# The top of the home page: photo, roles, links, bio.
+
+name: Chaim Baskin
+
+# A file in assets/img/ (e.g. assets/img/chaim-baskin.jpg) or a full URL.
+photo: assets/img/chaim-baskin.jpg
+
+# The line above the name: two or three research themes, in a few words each.
+themes: [World models, efficient models and algorithms, AI safety, large language models]
+
+# The statement beside the photo: what the research is about, in two or three sentences.
+# **bold** marks the phrases a reader should catch at a glance.
+lead: >-
+  My research asks how to make AI **efficient enough to work in the real world**. We get that
+  efficiency from better models and algorithms, on the hardware that already exists. My group puts
+  a special focus on four directions: **world models**, **efficient models and algorithms**,
+  **AI safety** and **large language models**. It builds on our work on foundation models and
+  graph neural networks.
+
+# Current roles, each with a workplace badge (`org` is an id from orgs.yml).
+roles:
+  - org: bgu
+    text: "Assistant Professor (Senior Lecturer), [School of Electrical & Computer Engineering](https://www.bgu.ac.il/en/u/faculties/engineering/departments/school-of-electrical-and-computer-engineering/), Ben-Gurion University of the Negev"
+  - org: insight
+    text: "Head of the [INSIGHT Lab](https://gabrieleserussi.github.io/insight-bgu.github.io/)"
+  - org: decart
+    text: "Fundamental Research Lead, [Decart](https://decart.ai)"
+
+# The link buttons under the name. `icon` is one of: mail, scholar, book, list, review, chat, id,
+# code, briefcase, megaphone, file, globe, link. To show your own picture instead of one of these
+# drawings (for example a company's official mark), save it as assets/img/icons/<icon>.svg.
+links:
+  - {label: Email, icon: mail, url: "mailto:chaimbaskin@bgu.ac.il"}
+  - {label: Google Scholar, icon: scholar, url: "https://scholar.google.com/citations?user=lfWCxJYAAAAJ"}
+  - {label: Semantic Scholar, icon: book, url: "https://www.semanticscholar.org/author/Chaim-Baskin/46906102"}
+  - {label: DBLP, icon: list, url: "https://dblp.org/pid/205/2308.html"}
+  - {label: OpenReview, icon: review, url: "https://openreview.net/profile?id=~Chaim_Baskin1"}
+  - {label: alphaXiv, icon: chat, url: "https://www.alphaxiv.org/@chaim-baskin"}
+  - {label: ORCID, icon: id, url: "https://orcid.org/0000-0003-4341-5639"}
+  - {label: GitHub, icon: code, url: "https://github.com/chaimbaskin"}
+  - {label: LinkedIn, icon: briefcase, url: "https://www.linkedin.com/in/chaim-baskin-97441340/"}
+  - {label: X, icon: megaphone, url: "https://x.com/ChaimBaskin"}
+
+# The About section, in paragraphs. Markdown links work. (The research statement is `lead`, above.)
+bio:
+  - >-
+    I am an Assistant Professor (Senior Lecturer) at the
+    [School of Electrical & Computer Engineering](https://www.bgu.ac.il/en/u/faculties/engineering/departments/school-of-electrical-and-computer-engineering/),
+    [Ben-Gurion University of the Negev](https://www.bgu.ac.il/en/), where I head the
+    [INSIGHT Lab](https://gabrieleserussi.github.io/insight-bgu.github.io/),
+    and Fundamental Research Lead at [Decart](https://decart.ai).
+  - >-
+    I received my Ph.D. in Computer Science from the [Technion](https://www.technion.ac.il/en/) in 2021,
+    advised by [Alex Bronstein](https://bron.cs.technion.ac.il/) and
+    [Avi Mendelson](https://t3.technion.ac.il/researcher/mendelson-avi/), with a thesis on designing deep
+    neural networks for efficient and robust inference. I stayed at the Technion's Center for Intelligent
+    Systems as a postdoctoral associate and then as Senior Research Associate and Principal Investigator,
+    and joined [Ben-Gurion University](https://www.bgu.ac.il/en/) in 2024.
+  - >-
+    I am an Action Editor for [TMLR](https://jmlr.org/tmlr/) and an Area Chair for
+    [NeurIPS](https://neurips.cc/), [ICLR](https://iclr.cc/), [ICML](https://icml.cc/),
+    [ACL Rolling Review](https://aclrollingreview.org/), [WACV](https://wacv.thecvf.com/) and
+    [Learning on Graphs](https://logconference.org/), a Senior Member of the [IEEE](https://www.ieee.org/)
+    and a member of [ELLIS](https://ellis.eu/).
+
+# The same facts in the third person, in one paragraph: for talk announcements, and it is what
+# search engines and AI assistants quote. Keep it in step with `bio` above.
+bio_short: >-
+  Chaim Baskin is an Assistant Professor (Senior Lecturer) at the School of Electrical & Computer
+  Engineering, Ben-Gurion University of the Negev, where he heads the INSIGHT Lab, and Fundamental
+  Research Lead at Decart. His research asks how to make AI efficient enough to work in the real
+  world through better models and algorithms, with a special focus on world models, AI safety and
+  large language models; it also covers foundation models and graph neural networks. He received his Ph.D. in Computer Science from the Technion in
+  2021, advised by Alex Bronstein and Avi Mendelson. He is an Action Editor for TMLR, an Area Chair
+  for NeurIPS, ICLR, ICML, ACL Rolling Review, WACV and Learning on Graphs, a Senior Member of the
+  IEEE and a member of ELLIS.
+
+interests:
+  - World models and generative simulation
+  - Efficient models and algorithms
+  - AI safety and adversarial robustness
+  - Large language models
+  - Foundation models
+  - Efficient generative AI
+  - Embodied AI
+  - Graph neural networks
+  - Geometric deep learning
+  - Computer vision
+
+students: >-
+  My students and postdocs work in the [INSIGHT Lab](https://gabrieleserussi.github.io/insight-bgu.github.io/) at Ben-Gurion University,
+  several of them co-advised with colleagues at the [Technion](https://www.technion.ac.il/en/) and [Tel Aviv University](https://english.tau.ac.il/). The lab's website
+  lists everyone, with their research topics and where our alumni are now.
+hiring: >-
+  I am looking for postdoctoral researchers, Ph.D. students and M.Sc. students who want to work on efficient AI.
+
+# The CV offered as a download. This must be the public version: no home address, private
+# phone number or date of birth.
+cv_pdf: assets/Chaim_Baskin_CV.pdf

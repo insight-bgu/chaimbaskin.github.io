@@ -1,0 +1,163 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m with context %}
+{% import "_cv_parts.html" as cvp with context %}
+{% set profile = data.profile %}
+{% set og_type = "profile" %}
+{% set page_kind = "profile" %}
+{% block main %}
+<div class="wrap">
+  <section class="profile" aria-label="Profile">
+    <div class="profile__text">
+      {% if profile.themes %}<p class="profile__themes">{{ profile.themes|join(', ') }}</p>{% endif %}
+      <h1>{{ profile.name }}</h1>
+      <ul class="roles">
+        {% for r in profile.roles %}
+        <li>{{ m.org(r.org) }}<span>{{ r.text|md }}</span></li>
+        {% endfor %}
+      </ul>
+      {% if profile.lead %}<p class="profile__lead">{{ profile.lead|md }}</p>{% endif %}
+      <ul class="chips" aria-label="Profiles and contact">
+        {% for l in profile.links %}<li><a href="{{ l.url }}" rel="noopener me">{{ m.icon(l.icon or 'link') }}{{ l.label }}</a></li>{% endfor %}
+      </ul>
+    </div>
+    <div class="profile__figure">{{ m.avatar(profile.name, profile.photo, 'profile__photo') }}</div>
+  </section>
+</div>
+
+<section class="band" id="about" aria-labelledby="h-about" style="padding-top:0">
+  <div class="wrap split">
+    <div class="split__head"><h2 id="h-about">About</h2></div>
+    <div>
+      <div class="prose">
+        {% for para in profile.bio %}<p{% if loop.first %} class="lede"{% endif %}>{{ para|md }}</p>{% endfor %}
+      </div>
+      {% if profile.bio_short %}
+      {# a third-person paragraph for talk announcements; search engines and AI assistants quote it too #}
+      <details class="shortbio">
+        <summary>Short bio, for talk announcements</summary>
+        <p>{{ profile.bio_short|md }}</p>
+      </details>
+      {% endif %}
+      <ul class="tags" aria-label="Research interests">
+        {% for i in profile.interests %}<li>{{ i }}</li>{% endfor %}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="news" aria-labelledby="h-news">
+  <div class="wrap split">
+    <div class="split__head"><h2 id="h-news">News</h2></div>
+    <div>
+      {{ m.news_years(news_groups(0, 8)) }}
+      {% if news|length > 8 %}
+      <details class="more">
+        <summary>Earlier news</summary>
+        {{ m.news_years(news_groups(8)) }}
+      </details>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+{# the cards: every publication marked `featured: true`. The lab's home page shows the same ones. #}
+{% set selected = publications|selectattr('featured')|list %}
+{% if selected %}
+<section class="band" id="selected" aria-labelledby="h-selected">
+  <div class="wrap split">
+    <div class="split__head">
+      <h2 id="h-selected">Selected work</h2>
+      <a class="split__more" href="#publications">All publications</a>
+    </div>
+    {{ m.work_cards(selected) }}
+  </div>
+</section>
+{% endif %}
+
+<section class="band" id="publications" aria-labelledby="h-publications">
+  <div class="wrap split">
+    <div class="split__head">
+      <h2 id="h-publications">Publications</h2>
+      <p>Also on <a href="{{ profile.links|selectattr('label', 'equalto', 'Google Scholar')|map(attribute='url')|first }}" rel="noopener">Google Scholar</a>, <a href="{{ profile.links|selectattr('label', 'equalto', 'Semantic Scholar')|map(attribute='url')|first }}" rel="noopener">Semantic Scholar</a> and <a href="{{ profile.links|selectattr('label', 'equalto', 'DBLP')|map(attribute='url')|first }}" rel="noopener">DBLP</a>.</p>
+    </div>
+    <div>{{ m.pub_browser(default_view='all', show_view=true, show_area=false) }}</div>
+  </div>
+</section>
+
+{% if data.cv.awards %}
+<section class="band" id="recognition" aria-labelledby="h-recognition">
+  <div class="wrap split">
+    <div class="split__head"><h2 id="h-recognition">Recognition</h2></div>
+    {{ cvp.rows(data.cv.awards) }}
+  </div>
+</section>
+{% endif %}
+
+{% if data.cv.talks %}
+<section class="band" id="talks" aria-labelledby="h-talks">
+  <div class="wrap split">
+    <div class="split__head"><h2 id="h-talks">Invited talks</h2></div>
+    <div>
+      {% for group in data.cv.talks|groupby('years')|reverse %}
+      <section class="yeargroup" aria-label="{{ group.grouper }}">
+        <h3 class="yeargroup__label">{{ group.grouper }}</h3>
+        <ul class="talks">
+          {% for t in group.list %}
+          <li>
+            <p class="talk__title">{% if t.url %}<a href="{{ t.url }}" rel="noopener">{{ t.title }}</a>{% else %}{{ t.title }}{% endif %}</p>
+            <p class="talk__where"><span>{{ t.where }}</span>{% if t.slides %}<a href="{{ t.slides }}" rel="noopener">Slides</a>{% endif %}{% if t.video %}<a href="{{ t.video }}" rel="noopener">Video</a>{% endif %}</p>
+          </li>
+          {% endfor %}
+        </ul>
+      </section>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<section class="band" id="students" aria-labelledby="h-students">
+  <div class="wrap split">
+    <div class="split__head"><h2 id="h-students">Students</h2></div>
+    <div>
+      <div class="prose">
+        <p>{{ profile.students|md }}</p>
+        <p>{{ profile.hiring|md }}</p>
+      </div>
+      <div class="actions" style="margin-top:1.4rem">
+        <a class="btn" href="{{ site.lab.people_url }}" rel="noopener">Meet the people of the INSIGHT Lab</a>
+        <a class="btn btn--quiet" href="{{ site.lab.join_url }}" rel="noopener">How to apply</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="cv" aria-labelledby="h-cv">
+  <div class="wrap split">
+    <div class="split__head"><h2 id="h-cv">CV</h2></div>
+    <div class="actions">
+      <a class="btn" href="{{ url('cv/') }}">Read the CV</a>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="contact" aria-labelledby="h-contact">
+  <div class="wrap split">
+    <div class="split__head"><h2 id="h-contact">Contact</h2></div>
+    <div class="contact-grid">
+      <div>
+        <h3>Office</h3>
+        <address>{% for line in site.contact.lines %}{{ line }}<br>{% endfor %}</address>
+      </div>
+      <div>
+        <h3>Write</h3>
+        <ul class="linklist">
+          <li><a href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a>{% if site.contact.email_other %} (Ben-Gurion University){% endif %}</li>
+          {% if site.contact.email_other %}<li><a href="mailto:{{ site.contact.email_other.address }}">{{ site.contact.email_other.address }}</a> ({{ site.contact.email_other.label }})</li>{% endif %}
+          {% if site.contact.phone %}<li><a href="tel:{{ site.contact.phone|replace(' ', '') }}">{{ site.contact.phone }}</a></li>{% endif %}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m with context %}
+{% import "_cv_parts.html" as c with context %}
+{% set page_title = "Curriculum vitae" %}
+{% set page_description = "Curriculum vitae of Chaim Baskin, Assistant Professor at Ben-Gurion University of the Negev: positions, education, awards, service, teaching, invited talks, grants and publications." %}
+{% set profile = data.profile %}
+{% set cv = data.cv %}
+{% block main %}
+<div class="wrap page-head">
+  <h1>Curriculum vitae</h1>
+  <p>{{ profile.name }}. Updated {{ build.date_label }}.</p>
+  <div class="actions" style="margin-top:1.4rem">
+    {% if profile.cv_pdf %}<a class="btn" href="{{ url(profile.cv_pdf) }}"{{ m.track('download/cv-pdf', 'CV (PDF)') }}>Download as PDF</a>{% endif %}
+    <button class="btn btn--quiet" type="button" onclick="window.print()">Print or save as PDF</button>
+    <a class="btn btn--quiet" href="{{ url('/#publications') }}">Publications</a>
+  </div>
+</div>
+
+{% macro section(id, title) %}
+<section class="band" id="{{ id }}" aria-labelledby="h-{{ id }}">
+  <div class="wrap split">
+    <div class="split__head"><h2 id="h-{{ id }}">{{ title }}</h2></div>
+    <div>{{ caller() }}</div>
+  </div>
+</section>
+{% endmacro %}
+
+{% call section('positions', 'Positions') %}{{ c.positions(cv.positions) }}{% endcall %}
+{% call section('education', 'Education') %}{{ c.education(cv.education) }}{% endcall %}
+{% call section('leadership', 'Academic leadership') %}{{ c.rows(cv.leadership) }}{% endcall %}
+{% call section('awards', 'Awards and fellowships') %}{{ c.rows(cv.awards) }}{% endcall %}
+{% call section('service', 'Professional service') %}{{ c.rows(cv.service) }}{% endcall %}
+{% call section('grants', 'Research grants') %}{{ c.rows(cv.grants) }}{% endcall %}
+{% call section('talks', 'Invited talks') %}{{ c.rows(cv.talks) }}{% endcall %}
+{% call section('teaching', 'Teaching') %}{{ c.rows(cv.teaching, wide=true) }}{% endcall %}
+{% call section('patents', 'Patents') %}{{ c.rows(cv.patents) }}{% endcall %}
+{% call section('students', 'Students') %}
+  <p class="prose">Current students and alumni are listed on the <a href="{{ site.lab.people_url }}" rel="noopener">INSIGHT Lab website</a>.</p>
+{% endcall %}
+{% call section('publications', 'Publications') %}
+  <p class="prose no-print">{{ publications|length }} publications, with links to papers and code, are on the <a href="{{ url('/#publications') }}">home page</a>.</p>
+  {% for g in pub_years %}
+  <section class="yeargroup" aria-label="{{ g.year }}" style="margin-top:1.6rem">
+    <h3 class="yeargroup__label">{{ g.year }}</h3>
+    <ul class="pubs pubs--compact">
+      {% for p in g['items'] %}
+      <li><p class="pub__authors"><span style="color:var(--ink)">{{ p.authors_html }}. <b>{{ p.title }}.</b> {{ p.venue }}.{% if p.note %} {{ p.note }}.{% endif %}</span></p></li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endfor %}
+{% endcall %}
+{% endblock %}

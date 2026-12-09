@@ -1,0 +1,443 @@
+% Chaim Baskin - public curriculum vitae.
+% Build:  pdflatex Chaim_Baskin_CV.tex   (run twice), then copy the PDF to assets/Chaim_Baskin_CV.pdf
+% This is the PUBLIC version. Do not add a home address, a private phone number or a date of birth.
+% Add a grant only when Prof. Baskin asks for it.
+\documentclass[10pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[left=0.72in,right=0.72in,top=0.62in,bottom=0.68in]{geometry}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage[colorlinks=true,urlcolor=magenta,linkcolor=black,pdftitle={Chaim Baskin - Curriculum Vitae},pdfauthor={Chaim Baskin}]{hyperref}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\raggedbottom
+\sloppy
+
+% --- layout pieces -------------------------------------------------------------
+% keep a heading with what follows it
+\makeatletter\@beginparpenalty=10000\makeatother
+\newif\ifcvhead % true right after a heading: no page break may follow it
+\newcommand{\cvkeep}[1]{\par\ifcvhead\else\vskip 0pt plus #1\baselineskip\penalty-300\vskip 0pt plus -#1\baselineskip\fi\global\cvheadfalse}
+\newcommand{\cvsection}[1]{\global\cvheadfalse\cvkeep{8}\vspace{9pt}{\bfseries\MakeUppercase{#1}}\par\nobreak\vspace{2.5pt}\hrule\nobreak\vspace{6pt}\global\cvheadtrue}
+\newcommand{\cvgap}{\par\vspace{7pt}}
+\newcommand{\cvsub}[1]{\cvkeep{5}\vspace{5pt}\hspace*{1.5em}\underline{#1}\par\nobreak\vspace{1pt}\global\cvheadtrue}
+\newenvironment{cvblock}{\global\cvheadfalse\begin{list}{}{\leftmargin=1.5em\rightmargin=0pt\topsep=0pt\partopsep=0pt\parsep=0pt\itemsep=0pt}\item[]}{\end{list}}
+% degree line: bold title, italic dates
+\newcommand{\cvdegree}[2]{\textbf{#1}\hfill\textit{#2}\par}
+% position: bold title + dates, then italic unit + italic place
+\newcommand{\cvjob}[4]{\cvkeep{4}\begin{cvblock}\textbf{#1}\hfill #2\par\textit{#3}\hfill\textit{#4}\end{cvblock}\nobreak}
+\newenvironment{cvbullets}{\global\cvheadfalse\begin{list}{$\cdot$}{\leftmargin=3.2em\labelwidth=0.8em\labelsep=0.6em\topsep=2pt\partopsep=0pt\parsep=0pt\itemsep=0pt}}{\end{list}}
+% rows with a fixed-width label (year or period) and text; breaks across pages
+\newcommand{\cvrowlabel}[1]{#1\hfil}
+\newenvironment{cvrows}[1]{\global\cvheadfalse\begin{list}{}{\labelwidth=#1\labelsep=1.2em\leftmargin=\dimexpr1.5em+#1+1.2em\relax\topsep=1pt\partopsep=0pt\parsep=0pt\itemsep=1.5pt\let\makelabel\cvrowlabel}}{\end{list}}
+\newcommand{\cvtalk}[1]{\cvkeep{3}\begin{cvblock}``#1''\end{cvblock}\nobreak\vspace{1pt}}
+% numbered publication list; the argument is the label prefix (J, C, W, P ...)
+\newenvironment{cvpubs}[1]{\global\cvheadfalse\begin{enumerate}[label=#1\arabic*, labelwidth=2.4em, leftmargin=3.5em, labelsep=0.8em, align=right, itemsep=3.2pt, topsep=4pt, parsep=0pt]}{\end{enumerate}}
+\newenvironment{cvlines}{\global\cvheadfalse\begin{list}{}{\leftmargin=1.5em\topsep=1pt\partopsep=0pt\parsep=0pt\itemsep=2.5pt}}{\end{list}}
+
+\begin{document}
+
+\begin{center}{\LARGE\bfseries CHAIM BASKIN}\end{center}
+\vspace{2pt}
+\textbf{Address:} School of Electrical \& Computer Engineering, Ben-Gurion University of the Negev, Building 33, Room 105,\\
+\hspace*{4.4em}David Ben-Gurion Blvd.\ 1, Beer-Sheva 8410501, Israel.\\
+\textbf{Phone number:} (+972) $\cdot$ 8 $\cdot$ 6461538.\\
+\textbf{Email:} chaimbaskin@bgu.ac.il.\\
+\textbf{Homepage:} \url{https://chaimbaskin.bgu.ac.il/}\\
+\textbf{Google Scholar:} \url{https://scholar.google.com/citations?user=lfWCxJYAAAAJ}\\
+\textbf{ORCID:} 0000-0003-4341-5639.
+
+\cvsection{Education}
+\begin{cvblock}
+\cvdegree{Ph.D.\ in Computer Science}{2017 - 2021}
+Technion, Israel.\\
+Research topic: Designing Deep Neural Networks for Efficient and Robust Inference.\\
+Supervisors: Prof.\ Alex Bronstein and Prof.\ Avi Mendelson.
+\end{cvblock}
+\cvgap
+\begin{cvblock}
+\cvdegree{M.Sc.\ in Electrical and Computer Engineering}{2015 - 2017}
+Technion, Israel.\\
+Research topic: Streaming Architecture for Large-Scale Quantized Neural Networks on an FPGA-based Dataflow Platform.\\
+Supervisor: Prof.\ Avi Mendelson.
+\end{cvblock}
+\cvgap
+\begin{cvblock}
+\cvdegree{B.Sc.\ in Electrical Engineering}{2014}
+Braude College, Karmiel, Israel.
+\end{cvblock}
+
+\cvsection{Professional Experience}
+\cvjob{Assistant Professor (Senior Lecturer)}{September 2024 - Present}{School of Electrical \& Computer Engineering}{Ben-Gurion University, Israel}
+\begin{cvbullets}
+  \item Research topics:\\
+   World models and generative simulation.\\
+   Efficient models and algorithms.\\
+   AI safety and adversarial robustness.\\
+   Large language models.\\
+   Foundation models.\\
+   Efficient generative AI.\\
+   Embodied AI.\\
+   Graph neural networks.\\
+   Geometric deep learning.\\
+   Computer vision.
+  \item Academic roles:\\
+   Head of the INSIGHT Lab (2024 - Present).\\
+   Member of the Data Science Research Center (2024 - Present).\\
+   Academic Head of Computing, School of Electrical \& Computer Engineering (2025 - Present).\\
+   Head of the Computer Engineering Track, School of Electrical \& Computer Engineering (2025 - Present).\\
+   Head of the Graduate Track of Intelligent Systems and Machine Learning (2025 - Present).\\
+   Member of the Steering Committee of the ECE New Building (2026 - Present).
+  \item Courses taught:\\
+   \textit{Intro to Machine Learning}: Spring 2025, Spring 2026.\\
+   \textit{Logic Design}: Spring 2025, Spring 2026.\\
+   \textit{Graph Machine Learning}: Spring 2025, Winter 2026.
+\end{cvbullets}
+\cvgap
+\cvjob{Fundamental Research Lead}{February 2026 - Present}{Decart}{Tel Aviv District, Israel}
+\cvgap
+\cvjob{Visiting Assistant Professor}{2023 - 2026}{Faculty of Data and Decision Sciences and Taub Faculty of Computer Science}{Technion, Israel}
+\cvgap
+\cvjob{Scientific Advisor}{June 2025 - January 2026}{Bosch Center for Artificial Intelligence}{}
+\begin{cvbullets}
+  \item Topic:\\
+   Foundation model fine-tuning for autonomous perception.
+\end{cvbullets}
+\cvgap
+\cvjob{Visiting Academic Scholar}{February 2023 - March 2023}{Department of Cybernetics, Faculty of Electrical Engineering}{Czech Technical University in Prague}
+\cvgap
+\cvjob{Senior Research Associate and Principal Investigator}{2022 - 2024}{Center for Intelligent Systems, Computer Science Faculty}{Technion, Israel}
+\begin{cvbullets}
+  \item Additional teaching:\\
+   \textit{Reinforcement Learning (Rafael AI professional program)}: Winter 2022-2023.
+\end{cvbullets}
+\cvgap
+\cvjob{Adjunct Senior Lecturer}{2021 - 2024}{Computer Science School}{Reichman University, Israel}
+\begin{cvbullets}
+  \item Courses taught:\\
+   \textit{Deep Learning}: Winter 2021-2022, Spring 2023.
+\end{cvbullets}
+\cvgap
+\cvjob{Adjunct Lecturer}{2021 - 2024}{Computer Science Faculty}{Technion, Israel}
+\begin{cvbullets}
+  \item Courses taught:\\
+   \textit{Deep Learning on Computation Accelerators}: Winter 2021-2022, Spring 2022, Winter 2022-2023, Spring 2023, Winter 2023-2024.\\
+   \textit{Geometric Deep Learning}: Winter 2021-2022, Spring 2022, Winter 2022-2023, Spring 2023, Winter 2023-2024.\\
+   \textit{Introduction to Computing in Python}: Winter 2021-2022, Winter 2022-2023.\\
+   \textit{Numerical Algorithms}: Spring 2022.
+\end{cvbullets}
+\cvgap
+\cvjob{Postdoctoral Associate}{2021 - 2022}{Center for Intelligent Systems, Computer Science Faculty}{Technion, Israel}
+\cvgap
+\cvjob{Deep Learning Research Intern}{June 2019 - October 2019}{AI Products Group}{Intel Corporation, Haifa, Israel}
+\cvgap
+\cvjob{Teaching Assistant}{2017 - 2021}{Computer Science Faculty}{Technion, Israel}
+\cvgap
+\cvjob{Teaching Assistant}{2015 - 2017}{Faculty of Electrical and Computer Engineering}{Technion, Israel}
+\cvgap
+\cvjob{Algorithm Developer}{August 2013 - December 2014}{Israeli Ministry of Defense}{Tel Aviv, Israel}
+\cvgap
+
+\cvsection{Awards}
+\begin{cvrows}{3.6em}
+  \item[2018] Excellence Ph.D. Fellowship, Technion Cyber Security Center (2018 - 2021).
+  \item[2019] Best Student Poster Award, Israel Machine Vision Conference (IMVC).
+  \item[2022] Best Paper Award, Adversarial Robustness in the Real World Workshop at ECCV 2022, for \textit{Physical Passive Patch Adversarial Attacks on Visual Odometry Systems}.
+  \item[2026] Rector Nominee for Excellence in Research among Senior Academic Faculty (Outstanding Researcher).
+  \item[2026] Best Paper Award, DocInsights Workshop at EMNLP 2026, for \textit{Look Where It Matters: High-Resolution Crops Retrieval for Efficient VLMs}.
+\end{cvrows}
+
+\cvsection{Research Grants}
+\begin{cvrows}{5.4em}
+  \item[2021 - 2022] Intel Labs: \textit{Unsupervised Graph Representation Learning}. Co-PI with A. Bronstein. USD 50,000.
+  \item[2021 - 2023] Israel Innovation Authority (Magneton): \textit{Novel NN HW-Aware Optimization Techniques in Quantization}. PI, with A. Mendelson. NIS 800,000.
+  \item[2022 - 2023] Intel Labs and Habana AI: \textit{Graph Neural Networks Sparsification for Efficient Training and Inference}. PI. USD 50,000.
+  \item[2022 - 2024] Israel Innovation Authority (Nofar): \textit{Self-supervised Multi-Modal learning}. Co-PI with A. Bronstein. NIS 1,100,000.
+  \item[2023 - 2026] Horizon Europe Framework Programme: \textit{An innovative non-contact and harmless screening modality set to change the course of breast cancer detection and patient monitoring (ThermoBreast)}. Co-PI with A. Bronstein. EUR 650K.
+  \item[2026 - 2028] Israel Innovation Authority (Meimad Nofar): \textit{Adapting Artificial Intelligence Models for Edge Devices}. PI. NIS 1,100,000.
+  \item[2026 - 2029] Ministry of Innovation, Science and Technology (MOST): \textit{Adversarial Evaluation and Hardening of Generative AI Trustworthiness}. PI. NIS 500,000.
+\end{cvrows}
+
+\cvsection{Publications}
+\begin{cvblock}
+Total number of citations of all articles (according to Google Scholar): 1,740 (October 2026)\\
+H-index (according to Google Scholar): 16 (October 2026)
+\end{cvblock}
+\cvsub{Under-Review Submissions}
+\begin{cvpubs}{U}
+  \item M.~Aslianskyi, K.~Aberman, C.~Baskin, and O.~Patashnik, \textbf{Learning a Spatial Memory Codec for Video World Models}, manuscript under review, 2026.
+\end{cvpubs}
+\cvsub{Published Journal Papers}
+\begin{cvpubs}{J}
+  \item J.~Fhima, J.~Van Eijgen, L.~Beeckmans, T.~Jacobs, M.~Freiman, L.~F.~Nakayama, I.~Stalmans, C.~Baskin, and J.~Behar, \textbf{Enhancing Retinal Vessel Segmentation Generalization via Layout-Aware Generative Modelling}, accepted to \textit{Machine Learning: Health}, 2026.
+  \item T.~Shor, C.~Baskin, and A.~Bronstein, \textbf{On Adversarial Attacks In Acoustic Localization}, \textit{Transactions on Machine Learning Research (TMLR)}, February 2026.
+  \item T.~Shor, E.~Fetaya, C.~Baskin, and A.~Bronstein, \textbf{Adversarial Attacks in Weight-Space Classifiers}, \textit{Transactions on Machine Learning Research (TMLR)}, February 2026.
+  \item M.~Kimhi, S.~Kimhi, E.~Zheltonozhskii, O.~Litany, and C.~Baskin, \textbf{Semi-Supervised Semantic Segmentation via Marginal Contextual Information}, \textit{Transactions on Machine Learning Research (TMLR)}, June 2024.
+  \item K.~Janouskova, T.~Shor, C.~Baskin, and J.~Matas, \textbf{Single Image Test-Time Adaptation for Segmentation}, \textit{Transactions on Machine Learning Research (TMLR)}, 2024.
+  \item M.~Kimhi, T.~Rozen, A.~Mendelson, and C.~Baskin, \textbf{AMED: Automatic Mixed-Precision Quantization for Edge Devices}, \textit{Mathematics} 12(12), 2024.
+  \item O.~Feldman, A.~Boyarski, S.~Feldman, D.~Kogan, A.~Mendelson, and C.~Baskin, \textbf{Weisfeiler and Leman Go Infinite: Spectral and Combinatorial Pre-Colorings}, \textit{Transactions on Machine Learning Research (TMLR)}, March 2023.
+  \item Y.~Nemcovsky, E.~Zheltonozhskii, C.~Baskin, B.~Chmiel, A.~Bronstein, and A.~Mendelson, \textbf{Adversarial Robustness via Noise Injection in Smoothed Models}, \textit{Applied Intelligence} 53(8), 2023.
+  \item B.~Finkelshtein, C.~Baskin, E.~Zheltonozhskii, and U.~Alon, \textbf{Single-Node Attacks for Fooling Graph Neural Networks}, \textit{Neurocomputing} 513, 2022.
+  \item T.~Avrech, E.~Zheltonozhskii, C.~Baskin, and E.~Rivlin, \textbf{GoToNet: Fast Monocular Scene Exposure and Exploration}, \textit{Journal of Intelligent \& Robotic Systems} 105(3), 2022.
+  \item T.~Rozen, M.~Kimhi, B.~Chmiel, A.~Mendelson, and C.~Baskin, \textbf{Bimodal-Distributed Binarized Neural Networks}, \textit{Mathematics} 10(21), 2022.
+  \item Y.~Nahshan, B.~Chmiel, C.~Baskin, E.~Zheltonozhskii, R.~Banner, A.~Bronstein, and A.~Mendelson, \textbf{Loss Aware Post-Training Quantization}, \textit{Machine Learning} 110(11--12), 2021.
+  \item C.~Baskin, B.~Chmiel, E.~Zheltonozhskii, R.~Banner, A.~Bronstein, and A.~Mendelson, \textbf{CAT: Compression-Aware Training for Bandwidth Reduction}, \textit{Journal of Machine Learning Research (JMLR)} 22(269), 2021.
+  \item C.~Baskin, E.~Zheltonozhskii, T.~Rozen, N.~Liss, Y.~Chai, E.~Schwartz, R.~Giryes, A.~Bronstein, and A.~Mendelson, \textbf{NICE: Noise Injection and Clamping Estimation for Neural Network Quantization}, \textit{Mathematics} 9(17), 2021.
+  \item C.~Baskin, N.~Liss, E.~Schwartz, E.~Zheltonozhskii, R.~Giryes, A.~Bronstein, and A.~Mendelson, \textbf{UNIQ: Uniform Noise Injection for Non-Uniform Quantization of Neural Networks}, \textit{ACM Transactions on Computer Systems (TOCS)} 37(1--4), 2021.
+  \item A.~Karbachevsky, C.~Baskin, E.~Zheltonozhskii, Y.~Yermolin, F.~Gabbay, A.~Bronstein, and A.~Mendelson, \textbf{Early-Stage Neural Network Hardware Performance Analysis}, \textit{Sustainability} 13(2), 2021.
+\end{cvpubs}
+\cvsub{Conference Papers}
+\begin{cvpubs}{C}
+  \item D.~Ben-Ami, G.~Serussi, K.~Cohen, and C.~Baskin, \textbf{HiMu: Hierarchical Multimodal Frame Selection for Long Video Question Answering}, accepted to the IEEE/CVF Winter Conference on Applications of Computer Vision (WACV), 2027.
+  \item N.~Shabtay, M.~Kimhi, A.~Spector, S.~Haray, E.~Rivlin, C.~Baskin, R.~Giryes, and E.~Schwartz, \textbf{Look Where It Matters: High-Resolution Crops Retrieval for Efficient VLMs} (AwaRes), DocInsights Workshop at EMNLP, 2026. \textit{Awarded the Best Paper Award.}
+  \item A.~Aflalo, E.~Treister, C.~Baskin, and O.~Freifeld, \textbf{Factorized Gradients for Scalable Highly-expressive Parametric Diffeomorphisms}, Advances in Neural Information Processing Systems (NeurIPS), 2026.
+  \item E.~Rahimi, E.~Hirshel, R.~Himelstein, A.~LeVi, A.~Mendelson, and C.~Baskin, \textbf{Step-Wise Refusal Dynamics in Autoregressive and Diffusion Language Models}, Conference on Empirical Methods in Natural Language Processing (EMNLP), 2026. \textit{Oral presentation.}
+  \item E.~Goldenshluger, B.~Pinkovich, and C.~Baskin, \textbf{DeeperRadar: End-to-End MIMO Radar Design and Multi-Modal Fusion for Autonomous Vehicle Perception}, IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS), 2026.
+  \item M.~Kimhi, N.~Shabtay, R.~Giryes, C.~Baskin, and E.~Schwartz, \textbf{CARES: Context-Aware Resolution Selector for VLMs}, Annual Meeting of the Association for Computational Linguistics (ACL), 2026. \textit{Oral presentation.}
+  \item O.~Feldman, K.~S.~I.~Mantri, C.~B.~Schoenlieb, C.~Baskin, and M.~Eliasof, \textbf{FLASH: Flexible Learning of Adaptive Sampling from History in Temporal Graph Neural Networks}, International Joint Conference on Artificial Intelligence (IJCAI-ECAI), 2026.
+  \item R.~Amoyal, O.~Freifeld, and C.~Baskin, \textbf{Cross-Instance Gaussian Splatting Registration via Geometry-Aware Feature-Guided Alignment}, IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), 2026.
+  \item E.~Kosman, G.~Serussi, and C.~Baskin, \textbf{Structured Diffusion Bridges: Inductive Bias for Denoising Diffusion Bridges}, International Conference on Machine Learning (ICML), 2026.
+  \item D.~Ben-Ami, G.~Serussi, K.~Cohen, and C.~Baskin, \textbf{HERBench: A Benchmark for Multi-Evidence Integration in Video Question Answering}, IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), 2026.
+  \item O.~Feldman, K.~S.~I.~Mantri, M.~Eliasof, and C.~Baskin, \textbf{Revisiting Node Affinity Prediction in Temporal Graphs}, International Conference on Learning Representations (ICLR), 2026.
+  \item M.~Keren Taraday, S.~Wagner, and C.~Baskin, \textbf{Efficient Discriminative Joint Encoders for Large Scale Vision-Language Reranking}, International Conference on Learning Representations (ICLR), 2026.
+  \item T.~Shor, M.~Freiman, C.~Baskin, and A.~Bronstein, \textbf{T1-PILOT: Physics-Informed Learned Optimized Trajectories for T1 Mapping Acceleration}, Medical Imaging with Deep Learning (MIDL), 2026.
+  \item N.~Rothschild, M.~Kimhi, A.~Mendelson, and C.~Baskin, \textbf{R3: Reconstruction, Raw, and Rain: Deraining Directly in the Bayer Domain}, IEEE/CVF Winter Conference on Applications of Computer Vision (WACV), 2026.
+  \item Z.~E.~Bamberger, O.~Glick, C.~Baskin, and Y.~Belinkov, \textbf{DEPTH: Discourse Education through Pre-Training Hierarchically}, Workshop on Representation Learning for NLP (RepL4NLP) at NAACL, 2025.
+  \item A.~Levi, R.~Himelstein, Y.~Nemcovsky, A.~Mendelson, and C.~Baskin, \textbf{Jailbreak Attack Initializations as Extractors of Compliance Directions}, Findings of the Association for Computational Linguistics: EMNLP, 2025.
+  \item K.~S.~I.~Mantri, C.~B.~Schoenlieb, B.~Ribeiro, C.~Baskin, and M.~Eliasof, \textbf{DiTASK: Multi-Task Fine-Tuning with Diffeomorphic Transformations}, IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), 2025.
+  \item M.~Dikter, T.~Blau, and C.~Baskin, \textbf{Conceptual Learning via Embedding Approximations for Reinforcing Interpretability and Transparency}, IEEE/CVF Winter Conference on Applications of Computer Vision (WACV), 2025.
+  \item M.~Kimhi, D.~Vainshtein, C.~Baskin, and D.~Di Castro, \textbf{Robot Instance Segmentation with Few Annotations for Grasping}, IEEE/CVF Winter Conference on Applications of Computer Vision (WACV), 2025.
+  \item T.~Blau, R.~Ganz, C.~Baskin, M.~Elad, and A.~Bronstein, \textbf{Class-Conditioned Transformation for Enhanced Robust Image Classification}, IEEE/CVF Winter Conference on Applications of Computer Vision (WACV), 2025.
+  \item M.~Kimhi, I.~Kashani, A.~Mendelson, and C.~Baskin, \textbf{Hysteresis Activation Function for Efficient Inference}, NeurIPS Efficient Natural Language and Speech Processing Workshop (ENLSP-IV), 2024.
+  \item M.~Keren Taraday, A.~David, and C.~Baskin, \textbf{Sequential Signal Mixing Aggregation for Message Passing Graph Neural Networks}, Advances in Neural Information Processing Systems (NeurIPS), 2024.
+  \item O.~Feldman and C.~Baskin, \textbf{Leveraging Temporal Graph Networks Using Module Decoupling}, Learning on Graphs Conference (LoG), 2024.
+  \item G.~Serussi, T.~Shor, T.~Hirshberg, C.~Baskin, and A.~Bronstein, \textbf{Active Propulsion Noise Shaping for Multi-Rotor Aircraft Localization}, IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS), 2024.
+  \item T.~Shor, C.~Baskin, and A.~Bronstein, \textbf{TEAM PILOT: Learned Feasible Extendable Set of Dynamic MRI Acquisition Trajectories}, Medical Imaging with Deep Learning (MIDL), short paper, 2024.
+  \item T.~Shor, C.~Baskin, and A.~Bronstein, \textbf{Leveraging Latents for Efficient Thermography Classification and Segmentation}, Medical Imaging with Deep Learning (MIDL), short paper, 2024.
+  \item M.~Keren Taraday and C.~Baskin, \textbf{Enhanced Meta Label Correction for Coping with Label Corruption}, IEEE/CVF International Conference on Computer Vision (ICCV), 2023.
+  \item I.~Eilat, B.~Finkelshtein, C.~Baskin, and N.~Rozenfeld, \textbf{Strategic Classification with Graph Neural Networks}, International Conference on Learning Representations (ICLR), 2023.
+  \item B.~Finkelshtein, C.~Baskin, H.~Maron, and N.~Dym, \textbf{A Simple and Universal Rotation Equivariant Point-Cloud Network}, Topological, Algebraic, and Geometric Learning Workshops, 2022.
+  \item Y.~Nemcovsky, M.~Jacoby, A.~Bronstein, and C.~Baskin, \textbf{Physical Passive Patch Adversarial Attacks on Visual Odometry Systems}, Asian Conference on Computer Vision (ACCV), 2022.
+  \item A.~A.~Ali, T.~Galanti, E.~Zheltonozhskii, C.~Baskin, and L.~Wolf, \textbf{Weakly Supervised Discovery of Semantic Attributes}, Conference on Causal Learning and Reasoning (CLeaR), 2022.
+  \item A.~Botach, E.~Zheltonozhskii, and C.~Baskin, \textbf{End-to-End Referring Video Object Segmentation with Multimodal Transformers}, IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), 2022.
+  \item E.~Zheltonozhskii, C.~Baskin, A.~Mendelson, A.~Bronstein, and O.~Litany, \textbf{Contrast to Divide: Self-Supervised Pre-Training for Learning with Noisy Labels}, IEEE/CVF Winter Conference on Applications of Computer Vision (WACV), 2022.
+  \item B.~Chmiel, C.~Baskin, E.~Zheltonozhskii, R.~Banner, Y.~Yermolin, A.~Karbachevsky, A.~Bronstein, and A.~Mendelson, \textbf{Feature Map Transform Coding for Energy-Efficient CNN Inference}, International Joint Conference on Neural Networks (IJCNN), 2020.
+  \item N.~Diamant, D.~Zadok, C.~Baskin, E.~Schwartz, and A.~Bronstein, \textbf{Beholder-GAN: Generation and Beautification of Facial Images with Conditioning on Their Beauty Level}, IEEE International Conference on Image Processing (ICIP), 2019.
+  \item C.~Baskin, N.~Liss, E.~Zheltonozhskii, A.~M.~Bronstein, and A.~Mendelson, \textbf{Streaming Architecture for Large-Scale Quantized Neural Networks on an FPGA-Based Dataflow Platform}, IEEE International Parallel and Distributed Processing Symposium Workshops (IPDPSW), 2018.
+  \item E.~Gershikov and C.~Baskin, \textbf{Efficient Horizon Line Detection Using an Energy Function}, International Conference on Research in Adaptive and Convergent Systems (RACS), 2017.
+\end{cvpubs}
+\cvsub{Workshop Papers and Presentations}
+\begin{cvpubs}{W}
+  \item N.~Shabtay, M.~Kimhi, A.~Spector, S.~Haray, E.~Rivlin, C.~Baskin, R.~Giryes, and E.~Schwartz, \textbf{Look Where It Matters: High-Resolution Crops Retrieval for Efficient VLMs} (AwaRes), What is Next in Multimodal Foundation Models? (MMFM5) Workshop at CVPR, 2026.
+  \item D.~Ben-Ami, G.~Serussi, K.~Cohen, and C.~Baskin, \textbf{HiMu: Hierarchical Multimodal Frame Selection for Long Video Question Answering}, What is Next in Multimodal Foundation Models? (MMFM5) Workshop at CVPR, 2026.
+  \item M.~Kimhi, E.~Koifman, E.~Rivlin, E.~Schwartz, and C.~Baskin, \textbf{WAVECLIP: Wavelet Tokenization for Adaptive-Resolution CLIP}, What is Next in Multimodal Foundation Models? (MMFM5) Workshop at CVPR, 2026.
+  \item E.~Rahimi, E.~Hirshel, R.~Himelstein, A.~LeVi, A.~Mendelson, and C.~Baskin, \textbf{Step-Wise Refusal Dynamics in Autoregressive and Diffusion Language Models}, Mechanistic Interpretability Workshop at ICML, 2026.
+  \item M.~Kimhi, N.~Shabtay, R.~Giryes, C.~Baskin, and E.~Schwartz, \textbf{CARES: Context-Aware Resolution Selector for VLMs}, ICML Workshop on Resource-Adaptive Foundation Model Inference (AdaptFM), 2026.
+  \item A.~LeVi, R.~Lapid, R.~Himelstein, C.~Baskin, R.~Shwartz Ziv, and A.~Mendelson, \textbf{You Had One Job: Per-Task Quantization Using LLMs' Hidden Representations}, ICML Workshop on Resource-Adaptive Foundation Model Inference (AdaptFM), 2026.
+  \item S.~Wagner, G.~Serussi, D.~Ben Ami, T.~Galanti, and C.~Baskin, \textbf{VEDJE: Video-Efficient Discriminative Joint Encoder for Scalable Video-Text Retrieval}, ICML Workshop on Resource-Adaptive Foundation Model Inference (AdaptFM), 2026.
+  \item G.~Serussi and C.~Baskin, \textbf{BankCodec: Compact Memory Banks for Multi-Turn Novel View Synthesis}, From Frames to Stories (F2S) Workshop at ICML, 2026.
+  \item Z.~Mor, R.~Mahlab, C.~Baskin, and M.~Eliasof, \textbf{Providing Context: Enriching Graph Learning Using Language Model Priors}, Graph Foundation Models (GFM) Workshop at ICML, 2026.
+  \item Y.~Nemcovsky, C.~Baskin, and A.~Mendelson, \textbf{Robustness of Visual-Based Aerial Navigation to Real-World Adversarial Attacks}, GENZERO Workshop: Revolutionizing Autonomous Systems Security with Generative AI, and Large Language Models for Zero Trust Architecture, 2025.
+  \item T.~Shor, E.~Fetaya, C.~Baskin, and A.~Bronstein, \textbf{Adversarial Robustness in Parameter-Space Classifiers}, ICLR Workshop on Weight Space Learning, 2025. \textit{Spotlight.}
+  \item Y.~Nemcovsky, A.~Mendelson, and C.~Baskin, \textbf{Sparse Patches Adversarial Attacks via Extrapolating Point-Wise Information}, NeurIPS Workshop on New Frontiers in Adversarial Machine Learning (AdvML-Frontiers), 2024.
+  \item M.~Dikter, T.~Blau, and C.~Baskin, \textbf{Conceptual Learning via Embedding Approximations for Reinforcing Interpretability and Transparency}, CVPR Foundation Models Workshop, 2024.
+  \item G.~Serussi, T.~Shor, T.~Hirshberg, C.~Baskin, and A.~M.~Bronstein, \textbf{Active Propulsion Noise Shaping for Multi-Rotor Aircraft Localization}, ICML AI for Science Workshop, 2024.
+  \item O.~Feldman and C.~Baskin, \textbf{Leveraging Temporal Graph Networks Using Module Decoupling}, Temporal Graph Learning Workshop at NeurIPS, 2023.
+  \item T.~Blau, R.~Ganz, C.~Baskin, M.~Elad, and A.~M.~Bronstein, \textbf{Classifier Robustness Enhancement via Test-Time Transformation}, ICML Workshop on New Frontiers in Adversarial Machine Learning (AdvML-Frontiers), 2023.
+  \item Y.~Nemcovsky, M.~Jacoby, A.~M.~Bronstein, and C.~Baskin, \textbf{Physical Passive Patch Adversarial Attacks on Visual Odometry Systems}, ECCV Workshop on Adversarial Robustness in the Real World, 2022. \textit{Awarded the Best Paper Award.}
+  \item M.~Fishman, C.~Baskin, E.~Zheltonozhskii, R.~Banner, and A.~Mendelson, \textbf{On Recoverability of Graph Neural Network Representations}, ICLR Workshop on Geometrical and Topological Representation Learning, 2022.
+  \item B.~Finkelshtein, C.~Baskin, E.~Zheltonozhskii, and U.~Alon, \textbf{Single-Node Attack for Fooling Graph Neural Networks}, KDD Graph Deep Learning Workshop, 2021, and ICLR Workshop on Geometrical and Topological Representation Learning, 2022.
+  \item E.~Zheltonozhskii, C.~Baskin, A.~M.~Bronstein, and A.~Mendelson, \textbf{Self-Supervised Learning for Large-Scale Unsupervised Image Clustering}, NeurIPS Workshop on Self-Supervised Learning: Theory and Practice, 2020.
+  \item A.~Karbachevsky, C.~Baskin, E.~Zheltonozhskii, Y.~Yermolin, F.~Gabbay, A.~M.~Bronstein, and A.~Mendelson, \textbf{HCM: Hardware-Aware Complexity Metric for Neural Network Architectures}, ISCA Workshop on Accelerated Machine Learning (AccML), 2020.
+  \item E.~Zheltonozhskii, C.~Baskin, Y.~Nemcovsky, B.~Chmiel, A.~Mendelson, and A.~M.~Bronstein, \textbf{Colored Noise Injection for Training Adversarially Robust Neural Networks}, CVPR Adversarial Robustness Workshop, 2020.
+  \item Y.~Zur, C.~Baskin, E.~Zheltonozhskii, B.~Chmiel, I.~Evron, and A.~M.~Bronstein, \textbf{Towards Learning of Filter-Level Heterogeneous Compression of Convolutional Neural Networks}, ICML Workshop on Automated Machine Learning (AutoML), 2019.
+\end{cvpubs}
+\cvsub{Preprints}
+\begin{cvpubs}{P}
+  \item O.~Avivi, E.~Rahimi, A.~Mendelson, and C.~Baskin, \textbf{Different Tasks, Different Timesteps: Temporal Task-Aware Quantization for Diffusion Language Models}, arXiv preprint arXiv:2610.31198, 2026.
+  \item E.~Shlomi, E.~Rahimi, A.~Mendelson, and C.~Baskin, \textbf{On the SPOT: Enhancing Speculative Decoding for Diffusion Language Models via Commit-Order Prediction}, arXiv preprint arXiv:2610.22543, 2026.
+  \item A.~Ali, T.~Zoabi, L.~Wolf, and C.~Baskin, \textbf{WIRE: Weight Space Implicit Representation Encoding of Frozen Video LLMs}, arXiv preprint arXiv:2610.17355, 2026.
+  \item S.~Wagner, G.~Serussi, D.~Ben Ami, T.~Galanti, and C.~Baskin, \textbf{VEDJE: Video-Efficient Discriminative Joint Encoder for Scalable Video-Text Retrieval}, arXiv preprint arXiv:2610.11850, 2026.
+  \item D.~Ben-Ami, K.~Cohen, and C.~Baskin, \textbf{Have I Seen Enough? Frozen Video-Language Models Encode Evidence Readiness}, arXiv preprint arXiv:2610.08560, 2026.
+  \item T.~Erez, M.~Kimhi, C.~Baskin, and E.~Rivlin, \textbf{CXR-Retrieve: Compositional Text-to-Image Retrieval in Chest Radiography}, arXiv preprint arXiv:2607.27779, 2026.
+  \item I.~Elam, E.~Rahimi, A.~Mendelson, and C.~Baskin, \textbf{Breaking the Bubble: Asynchronous Pipeline Parallel Training with Bounded Weight Inconsistency}, arXiv preprint arXiv:2606.07881, 2026.
+  \item G.~Serussi, D.~Vainshtein, J.~Kouchly, D.~Di Castro, and C.~Baskin, \textbf{PREGEN: Uncovering Latent Thoughts in Composed Video Retrieval}, arXiv preprint arXiv:2601.13797, 2026.
+  \item E.~Grad, M.~Kimhi, L.~Halika, and C.~Baskin, \textbf{Benchmarking Label Noise in Instance Segmentation: Spatial Noise Matters}, CoRR, 2024.
+  \item T.~Blau, M.~Kimhi, Y.~Belinkov, A.~Bronstein, and C.~Baskin, \textbf{Context-Aware Prompt Tuning: Advancing In-Context Learning with Adversarial Methods}, arXiv preprint arXiv:2410.17222, 2024.
+  \item M.~Kimhi, O.~Kerem, E.~Grad, E.~Rivlin, and C.~Baskin, \textbf{Noisy Annotations in Semantic Segmentation}, arXiv preprint arXiv:2406.10891, 2024.
+  \item M.~Fishman, C.~Baskin, E.~Zheltonozhskii, A.~David, R.~Banner, and A.~Mendelson, \textbf{Graph Representation Learning via Aggregation Enhancement}, arXiv preprint arXiv:2201.12843, 2022.
+  \item M.~Kimhi, T.~Rozen, T.~Kopetz, O.~Sirkin, A.~Mendelson, and C.~Baskin, \textbf{FBM: Fast-Bit Allocation for Mixed-Precision Quantization}, CoRR, 2022.
+  \item N.~Liss, C.~Baskin, A.~Mendelson, A.~Bronstein, and R.~Giryes, \textbf{Efficient Non-Uniform Quantizer for Quantized Neural Network Targeting Reconfigurable Hardware}, arXiv preprint arXiv:1811.10869, 2018.
+\end{cvpubs}
+\cvsub{Ph.D.\ Thesis}
+\begin{cvpubs}{T}
+  \item C.~Baskin, \textbf{Designing Deep Neural Networks for Efficient and Robust Inference}, Ph.D. dissertation, Computer Science Department, Technion -- Israel Institute of Technology, 2021.
+\end{cvpubs}
+\cvsub{Patents}
+\begin{cvpubs}{PT}
+  \item C.~Baskin, E.~Schwartz, E.~Zheltonozhskii, A.~Bronstein, N.~Liss, and A.~Mendelson, \textbf{System and method for emulating quantization noise for a neural network}, US Patent 11,972,347, 2024.
+\end{cvpubs}
+
+\cvsection{Talks}
+\cvtalk{Efficient inference of Neural Networks: Quantization and Sparsity}
+\begin{cvrows}{3.6em}
+  \item[2020] Mobileye, Israel.
+\end{cvrows}
+\cvgap
+\cvtalk{Graph Neural Networks representation learning via Kernel regression}
+\begin{cvrows}{3.6em}
+  \item[2022] Learning club, Bar-Ilan University, Israel.
+  \item[2023] Department of Cybernetics, Czech Technical University in Prague.
+\end{cvrows}
+\cvgap
+\cvtalk{Expressiveness and over-squashing in Graph Neural Networks}
+\begin{cvrows}{3.6em}
+  \item[2022] Computer Science Department, Stanford University, USA.
+\end{cvrows}
+\cvgap
+\cvtalk{Graph Neural Networks: Theory and Applications}
+\begin{cvrows}{3.6em}
+  \item[2022] IEEE Israel branch seminar.
+\end{cvrows}
+\cvgap
+\cvtalk{Learning with Noisy Labels}
+\begin{cvrows}{3.6em}
+  \item[2023] SeaAI: Artificial Intelligence and Sea, Haifa University.
+\end{cvrows}
+\cvgap
+\cvtalk{Enhanced Meta Label Correction for Coping with Label Corruption}
+\begin{cvrows}{3.6em}
+  \item[2023] Czech Technical University in Prague (CTU).
+\end{cvrows}
+\cvgap
+\cvtalk{Learning from limited or imperfect data}
+\begin{cvrows}{3.6em}
+  \item[2023] Department of Cybernetics, Czech Technical University in Prague.
+\end{cvrows}
+\cvgap
+\cvtalk{Sequential Signal Mixing Aggregation for Message Passing Graph Neural Networks}
+\begin{cvrows}{3.6em}
+  \item[2024] Learning on Graphs (LoG) 2024 meetup, Tel Aviv, Israel (keynote speaker).
+\end{cvrows}
+\cvgap
+\cvtalk{From Multi-Task Vision Transformers to Efficient Joint Encoders: New Paradigms in Foundation Models}
+\begin{cvrows}{3.6em}
+  \item[2025] Institute of Science and Technology Austria (ISTA).
+\end{cvrows}
+\cvgap
+\cvtalk{What to See, Where to Look, What to Remember: A Path Toward Efficient General AI}
+\begin{cvrows}{3.6em}
+  \item[2026] Weizmann Institute of Science (invited talk).
+\end{cvrows}
+\cvgap
+\cvtalk{What to Keep and How to Remember: Towards Efficient World Models}
+\begin{cvrows}{3.6em}
+  \item[2026] NetSysAI 2026: Networking and Systems for AI workshop, Ben-Gurion University (invited talk).
+\end{cvrows}
+\cvgap
+
+\cvsection{Professional Activities}
+\cvsub{Area Chair of the following conferences:}
+\begin{cvlines}
+  \item Conference on Neural Information Processing Systems (NeurIPS), 2026 - Present.
+  \item International Conference on Learning Representations (ICLR), 2026 - Present.
+  \item International Conference on Machine Learning (ICML), 2027 - Present.
+  \item ACL Rolling Review (ACL ARR), 2026 - Present.
+  \item Learning on Graphs Conference (LoG), 2025 - Present.
+  \item IEEE/CVF Winter Conference on Applications of Computer Vision (WACV), 2025 - Present.
+\end{cvlines}
+\cvsub{Action Editor of the following journals:}
+\begin{cvlines}
+  \item Transactions on Machine Learning Research (TMLR), 2026 - Present.
+\end{cvlines}
+\cvsub{Guest Editor of the following journals:}
+\begin{cvlines}
+  \item Mathematics (MDPI), special issue on Graph Neural Networks Representation Learning, 2023.
+\end{cvlines}
+\cvsub{Reviewer of the following journals:}
+\begin{cvlines}
+  \item Journal of Machine Learning Research (JMLR).
+  \item IEEE Transactions on Pattern Analysis and Machine Intelligence (PAMI).
+  \item IEEE Transactions on Image Processing.
+  \item Transactions on Machine Learning Research (TMLR).
+\end{cvlines}
+\cvsub{Reviewer of the following conferences:}
+\begin{cvlines}
+  \item IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), 2019 - 2026.
+  \item International Conference on Machine Learning (ICML), 2018 - 2026.
+  \item Conference on Neural Information Processing Systems (NeurIPS), 2019 - 2025.
+  \item International Conference on Learning Representations (ICLR), 2022 - 2025.
+  \item European Conference on Computer Vision (ECCV), 2020, 2022, 2024, 2026.
+  \item IEEE/CVF International Conference on Computer Vision (ICCV), 2019, 2021, 2023, 2025.
+  \item IEEE/CVF Winter Conference on Applications of Computer Vision (WACV), 2019 - 2024.
+\end{cvlines}
+\cvsub{Program committee member of the following conferences:}
+\begin{cvlines}
+  \item AAAI Conference on Artificial Intelligence (AAAI), 2020 - 2023.
+\end{cvlines}
+\cvsub{Member of the following societies:}
+\begin{cvlines}
+  \item IEEE (Senior Member).
+  \item ELLIS (Member).
+\end{cvlines}
+
+\cvsection{Research Students}
+\cvsub{Postdoctoral fellows:}
+\begin{cvrows}{6.6em}
+  \item[2025 - 2026] Yaniv Nemcovsky, \textit{Adversarial Robustness of Large Language Models}, Ben-Gurion University. Now Research Associate, Columbia University.
+\end{cvrows}
+\cvsub{Current Ph.D. students:}
+\begin{cvrows}{6.6em}
+  \item[2023 - Present] Moshe Kimhi, \textit{Increase the marginal utility: reduce resources, data, annotations and time}, Technion. Jointly supervised with E. Rivlin.
+  \item[2024 - Present] Or Feldman, \textit{Expressive method for dynamic graph neural networks}, Ben-Gurion University.
+  \item[2024 - Present] Gabriele Serussi, \textit{Efficient Multimodal Foundation Models for Video Understanding, Retrieval, and Generative Translation}, Ben-Gurion University.
+  \item[2024 - Present] Dan Ben Ami, \textit{Foundation models for video question answering}, Ben-Gurion University. Jointly supervised with K. Cohen.
+  \item[2024 - Present] Tamir Shor (direct Ph.D. track), \textit{Physics-Informed and Robust Learning in Signal and Weight Spaces for MRI and Acoustic Localization}, Technion. Jointly supervised with A. Bronstein.
+  \item[2025 - Present] Shahaf Wagner, \textit{Efficient Joint Encoders for Cross-Modal Retrieval}, Ben-Gurion University.
+  \item[2026 - Present] Eitan Kosman, \textit{Structured and Pruned Diffusion Bridges for Efficient Domain Adaptation}, Ben-Gurion University.
+  \item[2026 - Present] Eliron Rahimi, \textit{Diffusion Language Models: Theory and Applications}, Technion. Jointly supervised with A. Mendelson.
+  \item[2026 - Present] Mitchell Keren Taraday, \textit{Physics informed representation learning for Embodied AI}, Ben-Gurion University.
+  \item[2026 - Present] Roy Mahlab (direct Ph.D. track), \textit{Graph Foundation Models: A Data-Centric Approach}, Ben-Gurion University.
+  \item[2026 - Present] Ziv Mor (direct Ph.D. track), \textit{Bridging Graph Deep Learning and Joint-Embedding Predictive Architectures: Representation, Generation, and Planning}, Ben-Gurion University.
+  \item[2026 - Present] Eliezer Shlomi, \textit{Efficiency, Interpretability and Conformal Prediction of Diffusion Language Models}, Ben-Gurion University.
+\end{cvrows}
+\cvsub{Current M.Sc. students:}
+\begin{cvrows}{6.6em}
+  \item[2024 - Present] Sofian Falah, \textit{4D Gaussian Splatting for Efficient 3D Reconstruction}, Ben-Gurion University. Jointly supervised with O. Freifeld.
+  \item[2025 - Present] Amit Aflalo, \textit{Efficient Diffeomorphic Methods for Image Restoration and Generation}, Ben-Gurion University. Jointly supervised with O. Freifeld.
+  \item[2026 - Present] Yuval Bublil, \textit{World Models Compression for Efficient Embodied AI}, Ben-Gurion University. Jointly supervised with O. Freifeld.
+  \item[2026 - Present] Noam Meron, \textit{Perceptual Latent Adversarial Training for Robustness Against Unified Threat Models}, Tel Aviv University. Jointly supervised with S. Avidan.
+  \item[2026 - Present] Ofek Avivi, \textit{Efficiency of Diffusion Language Models}, Technion. Jointly supervised with A. Mendelson.
+  \item[2026 - Present] Michael Beygel, \textit{Hardware Aware Inference of World Models}, Technion. Jointly supervised with A. Mendelson.
+\end{cvrows}
+\cvsub{Graduated Ph.D. students:}
+\begin{cvrows}{6.6em}
+  \item[2026] Tsachi Blau, \textit{Threat model agnostic adversarial defense}, Technion. Jointly supervised with A. Bronstein. Now Applied Research Scientist, Amazon AWS AI Labs.
+  \item[2026] Sivan Schwartz, \textit{Motor behavior and brain circuit investigation in cantnap2 model of Autism spectrum disorder}, Technion. Jointly supervised with J. Schiller. Now Senior Lecturer, HIT.
+\end{cvrows}
+\cvsub{Graduated M.Sc. students:}
+\begin{cvrows}{6.6em}
+  \item[2026] Guy Cohen, \textit{BackdoorID: Efficient Full-Model and Cross-Architecture LLM Backdoor Detection}, Technion. Jointly supervised with A. Mendelson.
+  \item[2026] Yuriy Rusanov, \textit{Physical Adversarial Patches for Human Detection}, Ben-Gurion University.
+  \item[2026] Shahar Benishay, \textit{Efficient Flow Matching Models for Image Generation}, Ben-Gurion University. Jointly supervised with O. Freifeld.
+  \item[2026] Eli Goldenshluger, \textit{Multi-Modal Deep Learning Architecture for Radar Perception in Multi Sensory Systems}, Technion. Jointly supervised with A. Mendelson.
+  \item[2026] Nathaniel Rothschild, \textit{R3: Reconstruction, Raw, and Rain: Deraining Directly in the Bayer Domain}, Technion. Jointly supervised with A. Mendelson.
+  \item[2026] Almog David, \textit{Sequential Signal Mixing Aggregation for Message Passing Graph Neural Networks}, Technion.
+  \item[2025] Ron Alfia, \textit{Computer Architecture to support the training of huge machine learning models}, Technion. Jointly supervised with A. Mendelson.
+  \item[2024] Maor Dikter, \textit{Conceptual Learning via Embedding Approximations for Reinforcing Interpretability and Transparency}, Technion.
+  \item[2024] Eden Grad, \textit{Noisy Annotations in Semantic Segmentation}, Technion. Jointly supervised with A. Mendelson.
+  \item[2024] Gabriele Serussi, \textit{Active propulsion noise shaping for multi-rotor aircraft localization}, Technion. Jointly supervised with A. Bronstein.
+  \item[2023] Mitchell Keren Taraday, \textit{Enhancing Meta-learning for coping with Noisy Labels}, Technion.
+  \item[2023] Tsachi Blau, \textit{Robust threat model classifiers}, Technion. Jointly supervised with A. Bronstein.
+  \item[2023] Klara Janouskova, \textit{Test-Time Adaptation for Segmentation}, Czech Technical University in Prague. Jointly supervised with J. Matas.
+  \item[2023] Maxim Fishman, \textit{Graph Neural Networks Learnability via Lens of Measure Theory}, Technion. Jointly supervised with A. Mendelson.
+  \item[2022] Tom Avrech, \textit{GoToNet: Fast Monocular Scene Exposure and Exploration}, Technion. Jointly supervised with E. Rivlin.
+  \item[2022] Ben Finkelshtein, \textit{Robustness and Rotation Equivariance in Geometric Deep Learning}, Technion. Jointly supervised with A. Bronstein.
+  \item[2022] Adam Botach, \textit{End-to-End Referring Video Object Segmentation with Multimodal Transformers}, Technion. Jointly supervised with A. Bronstein.
+  \item[2022] Evgenii Zheltonozhskii, \textit{Reducing Supervision in Visual Recognition Tasks}, Technion. Jointly supervised with A. Bronstein and A. Mendelson.
+\end{cvrows}
+
+\end{document}

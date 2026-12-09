@@ -1,0 +1,11 @@
+# Organisations shown as badges. To show a real logo instead of the monogram, put a file
+# named <id>.svg (or .png / .webp / .jpg) in assets/img/logos/. Nothing else to change.
+- {id: bgu, name: Ben-Gurion University of the Negev, short: BGU, url: "https://www.bgu.ac.il/en/"}
+- {id: insight, name: INSIGHT Lab, short: IN, url: "https://gabrieleserussi.github.io/insight-bgu.github.io/"}
+- {id: decart, name: Decart, short: D, url: "https://decart.ai"}
+- {id: technion, name: Technion - Israel Institute of Technology, short: T, url: "https://www.technion.ac.il/en/"}
+- {id: bosch, name: Bosch Center for Artificial Intelligence, short: B, url: "https://www.bosch-ai.com/"}
+- {id: ctu, name: Czech Technical University in Prague, short: CTU, url: "https://www.cvut.cz/en"}
+- {id: reichman, name: Reichman University, short: RU, url: "https://www.runi.ac.il/en/"}
+- {id: intel, name: Intel, short: I, url: "https://www.intel.com/"}
+- {id: braude, name: Braude College of Engineering, short: BC, url: "https://w3.braude.ac.il/?lang=en"}

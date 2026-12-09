@@ -1,0 +1,94 @@
+# Curriculum vitae, shown on the page at /cv/. The home page only has a button that leads there.
+# `org` is an id from orgs.yml and gives the entry its workplace badge.
+
+positions:
+  - {title: Assistant Professor (Senior Lecturer), place: "School of Electrical & Computer Engineering, Ben-Gurion University of the Negev", years: "2024–present", org: bgu}
+  - {title: Fundamental Research Lead, place: "Decart", years: "2026–present", org: decart}
+  - {title: Visiting Assistant Professor, place: "Faculty of Data and Decision Sciences and Taub Faculty of Computer Science, Technion", years: "2023–2026", org: technion}
+  - {title: Scientific Advisor, place: "Bosch Center for Artificial Intelligence. Foundation-model fine-tuning for autonomous perception.", years: "2025–2026", org: bosch}
+  - {title: Visiting Academic Scholar, place: "Department of Cybernetics, Faculty of Electrical Engineering, Czech Technical University in Prague", years: "2023", org: ctu}
+  - {title: Senior Research Associate and Principal Investigator, place: "Center for Intelligent Systems, Computer Science Faculty, Technion", years: "2022–2024", org: technion}
+  - {title: Adjunct Senior Lecturer, place: "Computer Science School, Reichman University", years: "2021–2024", org: reichman}
+  - {title: Adjunct Lecturer, place: "Computer Science Faculty, Technion", years: "2021–2024", org: technion}
+  - {title: Postdoctoral Associate, place: "Center for Intelligent Systems, Computer Science Faculty, Technion", years: "2021–2022", org: technion}
+  - {title: Deep Learning Research Intern, place: "AI Products Group, Intel, Haifa", years: "2019", org: intel}
+  - {title: Teaching Assistant, place: "Computer Science Faculty, Technion", years: "2017–2021", org: technion}
+  - {title: Teaching Assistant, place: "Faculty of Electrical and Computer Engineering, Technion", years: "2015–2017", org: technion}
+  - {title: Algorithm Developer, place: "Israeli Ministry of Defense, Tel Aviv", years: "2013–2014"}
+
+education:
+  - degree: Ph.D., Computer Science
+    place: Technion
+    years: "2017–2021"
+    org: technion
+    detail: "Thesis: Designing Deep Neural Networks for Efficient and Robust Inference. Advisors: Alex Bronstein and Avi Mendelson."
+  - degree: M.Sc., Electrical and Computer Engineering
+    place: Technion
+    years: "2015–2017"
+    org: technion
+    detail: "Thesis: Streaming Architecture for Large-Scale Quantized Neural Networks on an FPGA-based Dataflow Platform. Advisor: Avi Mendelson."
+  - degree: B.Sc., Electrical Engineering
+    place: Braude College, Karmiel
+    years: "2014"
+    org: braude
+
+leadership:
+  - {years: "2026–", text: "Member of the Steering Committee of the ECE New Building, School of Electrical & Computer Engineering, BGU"}
+  - {years: "2025–", text: "Academic Head of Computing, School of Electrical & Computer Engineering, BGU"}
+  - {years: "2025–", text: "Head of the Computer Engineering Track, School of Electrical & Computer Engineering, BGU"}
+  - {years: "2025–", text: "Head of the Graduate Track of Intelligent Systems and Machine Learning, School of Electrical & Computer Engineering, BGU"}
+  - {years: "2024–", text: "Head of the INSIGHT Lab, BGU"}
+  - {years: "2024–", text: "Member of the Data Science Research Center, BGU"}
+
+awards:
+  - {years: "2026", text: "Best Paper Award, DocInsights Workshop at EMNLP 2026, for *Look Where It Matters: High-Resolution Crops Retrieval for Efficient VLMs*"}
+  - {years: "2026", text: "Rector Nominee for Excellence in Research among Senior Academic Faculty (Outstanding Researcher), Ben-Gurion University"}
+  - {years: "2022", text: "Best Paper Award, Adversarial Robustness in the Real World Workshop at ECCV 2022, for *Physical Passive Patch Adversarial Attacks on Visual Odometry Systems*"}
+  - {years: "2019", text: "Best Student Poster Award, Israel Machine Vision Conference (IMVC)"}
+  - {years: "2018–2021", text: "Excellence Ph.D. Fellowship, Technion Cyber Security Center"}
+
+service:
+  - {label: Area Chair, text: "NeurIPS (2026–), ICLR (2026–), ICML (2027–), ACL Rolling Review (2026–), WACV (2025–), Learning on Graphs (2025–)"}
+  - {label: Editor, text: "Action Editor, Transactions on Machine Learning Research (2026–). Guest Editor, special issue on Graph Neural Networks Representation Learning, MDPI Mathematics (2023)."}
+  - {label: Reviewer, text: "CVPR (2019–2026), ICML (2018–2026), NeurIPS (2019–2025), ICLR (2022–2025), ECCV (2020, 2022, 2024, 2026), ICCV (2019, 2021, 2023, 2025), WACV (2019–2024). Program Committee, AAAI (2020–2023)."}
+  - {label: Journals, text: "Reviewer for JMLR, IEEE Transactions on Pattern Analysis and Machine Intelligence, IEEE Transactions on Image Processing and TMLR"}
+  - {label: Societies, text: "Senior Member, IEEE. Member, ELLIS."}
+
+teaching:
+  - {title: Intro to Machine Learning, where: "Ben-Gurion University, undergraduate (361-2-2260)", terms: "Spring 2025, Spring 2026"}
+  - {title: Logic Design, where: "Ben-Gurion University, undergraduate (361-1-3201)", terms: "Spring 2025, Spring 2026"}
+  - {title: Graph Machine Learning, where: "Ben-Gurion University, graduate (361-2-2410)", terms: "Spring 2025, Winter 2026"}
+  - {title: Deep Learning on Computation Accelerators, where: "Technion, graduate (236781)", terms: "2021–2024"}
+  - {title: Geometric Deep Learning, where: "Technion, graduate", terms: "2021–2024"}
+  - {title: Introduction to Computing in Python, where: "Technion, undergraduate", terms: "Winter 2021–2022, Winter 2022–2023"}
+  - {title: Numerical Algorithms, where: "Technion, undergraduate", terms: "Spring 2022"}
+  - {title: Deep Learning, where: "Reichman University, undergraduate and graduate", terms: "Winter 2021–2022, Spring 2023"}
+  - {title: Reinforcement Learning, where: "Rafael AI program, professional", terms: "Winter 2022–2023"}
+
+# Invited talks, newest first. They appear on the home page (grouped by year) and on /cv/.
+# Optional per talk: url (event page), slides, video.
+talks:
+  - {years: "2026", title: "What to Keep and How to Remember: Towards Efficient World Models", where: "Invited lecture, NetSysAI 2026 workshop, Ben-Gurion University"}
+  - {years: "2026", title: "What to See, Where to Look, What to Remember: A Path Toward Efficient General AI", where: "Invited lecture, Weizmann Institute of Science"}
+  - {years: "2025", title: "From Multi-Task Vision Transformers to Efficient Joint Encoders: New Paradigms in Foundation Models", where: "Institute of Science and Technology Austria (ISTA)"}
+  - {years: "2024", title: "Sequential Signal Mixing Aggregation for Message Passing Graph Neural Networks", where: "Keynote, Learning on Graphs 2024 meetup, Tel Aviv"}
+  - {years: "2023", title: "Enhanced Meta Label Correction for Coping with Label Corruption", where: "Czech Technical University in Prague"}
+  - {years: "2023", title: "Learning with Noisy Labels", where: "SeaAI: Artificial Intelligence and Sea, Haifa University"}
+  - {years: "2023", title: "Learning from limited or imperfect data", where: "Seminar, Department of Cybernetics, Czech Technical University in Prague"}
+  - {years: "2023", title: "Graph Neural Networks representation learning via Kernel regression", where: "Seminar, Department of Cybernetics, Czech Technical University in Prague"}
+  - {years: "2022", title: "Graph Neural Networks: Theory and Applications", where: "IEEE Israel branch seminar"}
+  - {years: "2022", title: "Expressiveness and over-squashing in Graph Neural Networks", where: "Computer Science Department, Stanford University"}
+  - {years: "2022", title: "Graph Neural Networks representation learning via Kernel regression", where: "Bar-Ilan University learning club"}
+  - {years: "2020", title: "Efficient inference of Neural Networks: Quantization and Sparsity", where: "Mobileye"}
+
+grants:
+  - {years: "2026–2029", title: "Adversarial Evaluation and Hardening of Generative AI Trustworthiness", where: "Ministry of Innovation, Science and Technology. Principal investigator."}
+  - {years: "2026–2028", title: "Adapting Artificial Intelligence Models for Edge Devices", where: "Israel Innovation Authority (Meimad Nofar). Principal investigator."}
+  - {years: "2023–2026", title: "ThermoBreast: a non-contact and harmless screening modality for breast cancer detection and patient monitoring", where: "Horizon Europe. Co-principal investigator with A. Bronstein."}
+  - {years: "2022–2024", title: "Self-supervised Multi-Modal Learning", where: "Israel Innovation Authority (Nofar). Co-principal investigator with A. Bronstein."}
+  - {years: "2022–2023", title: "Graph Neural Networks Sparsification for Efficient Training and Inference", where: "Intel Labs and Habana AI. Principal investigator."}
+  - {years: "2021–2023", title: "Novel NN HW-Aware Optimization Techniques in Quantization", where: "Israel Innovation Authority (Magneton). Principal investigator, with A. Mendelson."}
+  - {years: "2021–2022", title: "Unsupervised Graph Representation Learning", where: "Intel Labs. Co-principal investigator with A. Bronstein."}
+
+patents:
+  - {years: "2024", title: "System and method for emulating quantization noise for a neural network", where: "US Patent 11,972,347. C. Baskin, E. Schwartz, E. Zheltonozhskii, A. Bronstein, N. Liss and A. Mendelson.", url: "https://patents.google.com/patent/US11972347B2/en"}

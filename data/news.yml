@@ -1,0 +1,103 @@
+# News, newest first. Add new items at the top.
+#
+#   date  2026            (year only)
+#         "2026-02"       (month, in quotes)
+#         2026-02-14      (exact day)
+#   text  one or two sentences. Markdown links work: [title](https://...)
+#
+# Items are shown in the order of this file and grouped by year.
+
+- date: 2026
+  text: >-
+    [HiMu](https://arxiv.org/abs/2603.18558), on frame selection for long-video question answering,
+    was accepted to WACV 2027.
+
+- date: 2026
+  text: >-
+    [Look Where It Matters](https://arxiv.org/abs/2603.16932) won the Best Paper Award at the
+    DocInsights workshop, EMNLP 2026.
+
+- date: 2026
+  text: >-
+    *Factorized Gradients for Scalable Highly-expressive Parametric Diffeomorphisms* was accepted to NeurIPS 2026.
+
+- date: 2026
+  text: >-
+    [Step-Wise Refusal Dynamics in Autoregressive and Diffusion Language Models](https://arxiv.org/abs/2602.02600)
+    was accepted to EMNLP 2026 as an oral presentation.
+
+- date: 2026
+  text: >-
+    *DeeperRadar*, on end-to-end MIMO radar design for autonomous-vehicle perception, was accepted to IROS 2026.
+
+- date: 2026
+  text: >-
+    Invited lectures at the Weizmann Institute of Science (*What to See, Where to Look, What to Remember*)
+    and at the NetSysAI 2026 workshop at Ben-Gurion University (*What to Keep and How to Remember: Towards
+    Efficient World Models*).
+
+- date: 2026
+  text: >-
+    *CARES: Context-Aware Resolution Selector for VLMs* was accepted to ACL 2026 as an oral presentation.
+
+- date: 2026
+  text: >-
+    [FLASH](https://arxiv.org/abs/2504.07337) was accepted to IJCAI-ECAI 2026 and *Structured Diffusion Bridges* to ICML 2026.
+
+- date: 2026
+  text: >-
+    Two papers at CVPR 2026: *HERBench* and *Cross-Instance Gaussian Splatting Registration*.
+
+- date: 2026
+  text: >-
+    Named a Rector's nominee for Excellence in Research among senior academic faculty at Ben-Gurion University.
+
+- date: 2026
+  text: >-
+    Now serving as Area Chair for NeurIPS, ICLR and ACL Rolling Review, and as an Action Editor for TMLR.
+
+- date: 2026
+  text: >-
+    Two new grants as principal investigator: *Adversarial Evaluation and Hardening of Generative AI Trustworthiness*
+    (Ministry of Innovation, Science and Technology) and *Adapting Artificial Intelligence Models for Edge Devices*
+    (Israel Innovation Authority).
+
+- date: 2026
+  text: >-
+    Tsachi Blau and Sivan Schwartz completed their Ph.D.s. Congratulations to both.
+
+- date: "2026-02"
+  text: >-
+    Joined [Decart](https://decart.ai) as Fundamental Research Lead.
+
+- date: "2026-02"
+  text: >-
+    Two papers published in TMLR: [Adversarial Attacks in Weight-Space Classifiers](https://arxiv.org/abs/2502.20314)
+    and [On Adversarial Attacks In Acoustic Localization](https://arxiv.org/abs/2502.20325).
+
+- date: 2026
+  text: >-
+    Two papers at ICLR 2026: [Efficient Discriminative Joint Encoders](https://arxiv.org/abs/2510.06820) and
+    [Revisiting Node Affinity Prediction in Temporal Graphs](https://arxiv.org/abs/2510.06940).
+
+- date: 2025
+  text: >-
+    Took on two roles at BGU's School of Electrical & Computer Engineering: Academic Head of Computing and
+    head of the Computer Engineering track.
+
+- date: "2025-06"
+  text: >-
+    Started advising the Bosch Center for Artificial Intelligence on fine-tuning foundation models for autonomous perception.
+
+- date: 2025
+  text: >-
+    [DiTASK](https://arxiv.org/abs/2502.06029) was presented at CVPR 2025.
+
+- date: 2024
+  text: >-
+    Keynote at the Learning on Graphs 2024 meetup in Tel Aviv, on
+    [Sequential Signal Mixing Aggregation](https://almogdavid.github.io/SSMA/) (NeurIPS 2024).
+
+- date: "2024-09"
+  text: >-
+    Joined the School of Electrical & Computer Engineering at Ben-Gurion University of the Negev and founded the INSIGHT Lab.

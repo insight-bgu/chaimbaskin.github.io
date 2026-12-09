@@ -1,0 +1,47 @@
+{# Pieces of the CV, used by the home page (short) and by /cv/ (full). #}
+{% import "_macros.html" as m with context %}
+
+{% macro positions(items) -%}
+<ol class="timeline">
+  {% for p in items %}
+  <li>
+    {% if p.org %}{{ m.org(p.org, 'lg') }}{% else %}<span></span>{% endif %}
+    <div>
+      <p class="timeline__what">{{ p.title }}</p>
+      <p class="timeline__where">{{ p.place }}</p>
+    </div>
+    <p class="timeline__when">{{ p.years }}</p>
+  </li>
+  {% endfor %}
+</ol>
+{%- endmacro %}
+
+{% macro education(items) -%}
+<ol class="timeline">
+  {% for e in items %}
+  <li>
+    {% if e.org %}{{ m.org(e.org, 'lg') }}{% else %}<span></span>{% endif %}
+    <div>
+      <p class="timeline__what">{{ e.degree }}</p>
+      <p class="timeline__where">{{ e.place }}{% if e.detail %}. {{ e.detail }}{% endif %}</p>
+    </div>
+    <p class="timeline__when">{{ e.years }}</p>
+  </li>
+  {% endfor %}
+</ol>
+{%- endmacro %}
+
+{# Rows of "when | what". Each item: years (or label), then text, or title + where. #}
+{% macro rows(items, wide=false) -%}
+<ul class="cv-list{% if wide %} cv-list--wide{% endif %}">
+  {% for i in items %}
+  <li>
+    <span class="cv-list__when">{{ i.years or i.label or i.terms }}</span>
+    <span>
+      {%- if i.title %}{% if i.url %}<a href="{{ i.url }}" rel="noopener">{{ i.title }}</a>{% else %}{{ i.title }}{% endif %}<small>{{ i.where }}</small>
+      {%- else %}{{ i.text|md }}{% endif -%}
+    </span>
+  </li>
+  {% endfor %}
+</ul>
+{%- endmacro %}
