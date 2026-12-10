@@ -1,4 +1,4 @@
-{# Pieces of the CV, used by the home page (short) and by /cv/ (full). #}
+{# Pieces of the CV, used by the home page, the talks page and /cv/. #}
 {% import "_macros.html" as m with context %}
 
 {% macro positions(items) -%}
@@ -44,4 +44,21 @@
   </li>
   {% endfor %}
 </ul>
+{%- endmacro %}
+
+{# Invited talks, newest year first. `level` is the heading level of the year. #}
+{% macro talks_by_year(items, level=2) -%}
+{% for group in items|groupby('years')|reverse %}
+<section class="yeargroup" aria-label="{{ group.grouper }}">
+  <h{{ level }} class="yeargroup__label">{{ group.grouper }}</h{{ level }}>
+  <ul class="talks">
+    {% for t in group.list %}
+    <li>
+      <p class="talk__title">{% if t.url %}<a href="{{ t.url }}" rel="noopener">{{ t.title }}</a>{% else %}{{ t.title }}{% endif %}</p>
+      <p class="talk__where"><span>{{ t.where }}</span>{% if t.slides %}<a href="{{ t.slides }}" rel="noopener">Slides<span class="visually-hidden">: {{ t.title }}</span></a>{% endif %}{% if t.video %}<a href="{{ t.video }}" rel="noopener">Video<span class="visually-hidden">: {{ t.title }}</span></a>{% endif %}</p>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endfor %}
 {%- endmacro %}

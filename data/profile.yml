@@ -35,7 +35,7 @@ links:
   - {label: Semantic Scholar, icon: book, url: "https://www.semanticscholar.org/author/Chaim-Baskin/46906102"}
   - {label: DBLP, icon: list, url: "https://dblp.org/pid/205/2308.html"}
   - {label: OpenReview, icon: review, url: "https://openreview.net/profile?id=~Chaim_Baskin1"}
-  - {label: alphaXiv, icon: chat, url: "https://www.alphaxiv.org/@chaim-baskin"}
+  - {label: alphaXiv, icon: alphaxiv, url: "https://www.alphaxiv.org/@chaim-baskin"}
   - {label: ORCID, icon: id, url: "https://orcid.org/0000-0003-4341-5639"}
   - {label: GitHub, icon: code, url: "https://github.com/chaimbaskin"}
   - {label: LinkedIn, icon: briefcase, url: "https://www.linkedin.com/in/chaim-baskin-97441340/"}

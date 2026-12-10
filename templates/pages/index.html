@@ -5,7 +5,9 @@
 {% set og_type = "profile" %}
 {% set page_kind = "profile" %}
 {% block main %}
-<div class="wrap">
+{# Publications, all the news and the talks used to be parts of this page. A link that still ends
+   in #publications, #talks or #all-news is sent on to the page (assets/js/site.js). #}
+<div class="wrap" data-moved='{"publications": "{{ url('publications/') }}", "talks": "{{ url('talks/') }}", "all-news": "{{ url('news/') }}"}'>
   <section class="profile" aria-label="Profile">
     <div class="profile__text">
       {% if profile.themes %}<p class="profile__themes">{{ profile.themes|join(', ') }}</p>{% endif %}
@@ -45,18 +47,14 @@
   </div>
 </section>
 
+{# the latest news; all of it is on news/ #}
 <section class="band" id="news" aria-labelledby="h-news">
   <div class="wrap split">
-    <div class="split__head"><h2 id="h-news">News</h2></div>
-    <div>
-      {{ m.news_years(news_groups(0, 8)) }}
-      {% if news|length > 8 %}
-      <details class="more">
-        <summary>Earlier news</summary>
-        {{ m.news_years(news_groups(8)) }}
-      </details>
-      {% endif %}
+    <div class="split__head">
+      <h2 id="h-news">Latest news</h2>
+      <a class="split__more" href="{{ url('news/') }}">All news</a>
     </div>
+    <div>{{ m.news_years(news_groups(0, 5)) }}</div>
   </div>
 </section>
 
@@ -67,51 +65,18 @@
   <div class="wrap split">
     <div class="split__head">
       <h2 id="h-selected">Selected work</h2>
-      <a class="split__more" href="#publications">All publications</a>
+      <a class="split__more" href="{{ url('publications/') }}">All {{ publications|length }} publications</a>
     </div>
     {{ m.work_cards(selected) }}
   </div>
 </section>
 {% endif %}
 
-<section class="band" id="publications" aria-labelledby="h-publications">
-  <div class="wrap split">
-    <div class="split__head">
-      <h2 id="h-publications">Publications</h2>
-      <p>Also on <a href="{{ profile.links|selectattr('label', 'equalto', 'Google Scholar')|map(attribute='url')|first }}" rel="noopener">Google Scholar</a>, <a href="{{ profile.links|selectattr('label', 'equalto', 'Semantic Scholar')|map(attribute='url')|first }}" rel="noopener">Semantic Scholar</a> and <a href="{{ profile.links|selectattr('label', 'equalto', 'DBLP')|map(attribute='url')|first }}" rel="noopener">DBLP</a>.</p>
-    </div>
-    <div>{{ m.pub_browser(default_view='all', show_view=true, show_area=false) }}</div>
-  </div>
-</section>
-
 {% if data.cv.awards %}
 <section class="band" id="recognition" aria-labelledby="h-recognition">
   <div class="wrap split">
     <div class="split__head"><h2 id="h-recognition">Recognition</h2></div>
     {{ cvp.rows(data.cv.awards) }}
-  </div>
-</section>
-{% endif %}
-
-{% if data.cv.talks %}
-<section class="band" id="talks" aria-labelledby="h-talks">
-  <div class="wrap split">
-    <div class="split__head"><h2 id="h-talks">Invited talks</h2></div>
-    <div>
-      {% for group in data.cv.talks|groupby('years')|reverse %}
-      <section class="yeargroup" aria-label="{{ group.grouper }}">
-        <h3 class="yeargroup__label">{{ group.grouper }}</h3>
-        <ul class="talks">
-          {% for t in group.list %}
-          <li>
-            <p class="talk__title">{% if t.url %}<a href="{{ t.url }}" rel="noopener">{{ t.title }}</a>{% else %}{{ t.title }}{% endif %}</p>
-            <p class="talk__where"><span>{{ t.where }}</span>{% if t.slides %}<a href="{{ t.slides }}" rel="noopener">Slides</a>{% endif %}{% if t.video %}<a href="{{ t.video }}" rel="noopener">Video</a>{% endif %}</p>
-          </li>
-          {% endfor %}
-        </ul>
-      </section>
-      {% endfor %}
-    </div>
   </div>
 </section>
 {% endif %}

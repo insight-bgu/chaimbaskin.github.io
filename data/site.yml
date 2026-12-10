@@ -31,11 +31,13 @@ sites:
 # Author names shown in bold in the publication list (written exactly as in publications.yml).
 highlight_authors: ["C. Baskin"]
 
+# About is the home page. News, Publications, Talks and the CV are pages of their own; Students
+# is a short part of the home page.
 nav:
-  - {label: About, href: "/#about"}
-  - {label: News, href: "/#news"}
-  - {label: Publications, href: "/#publications"}
-  - {label: Talks, href: "/#talks"}
+  - {label: About, href: ""}
+  - {label: News, href: news/}
+  - {label: Publications, href: publications/}
+  - {label: Talks, href: talks/}
   - {label: Students, href: "/#students"}
   - {label: CV, href: cv/}
 
@@ -66,9 +68,10 @@ footer:
   columns:
     - title: On this site
       links:
-        - {label: About, href: "/#about"}
-        - {label: News, href: "/#news"}
-        - {label: Publications, href: "/#publications"}
+        - {label: About, href: ""}
+        - {label: News, href: news/}
+        - {label: Publications, href: publications/}
+        - {label: Talks, href: talks/}
         - {label: Students, href: "/#students"}
         - {label: CV, href: cv/}
         - {label: Accessibility statement, href: accessibility-info/}
@@ -103,7 +106,6 @@ redirects:
   accessibility-statement: accessibility-info/
   accessibility: accessibility-info/
   about-me: "/#about"
-  talks: "/#talks"
   teaching: "cv/#teaching"
   contact-me: "/#contact"
 

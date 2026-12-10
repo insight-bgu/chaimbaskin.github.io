@@ -23,16 +23,29 @@ needs is here.
 | News | `data/news.yml` |
 | Publications | `data/publications.yml` |
 | CV: positions, education, awards, service, teaching, talks, grants, patents | `data/cv.yml` |
-| Invited talks on the home page | `talks` in `data/cv.yml` |
+| Invited talks (the Talks page and the CV) | `talks` in `data/cv.yml` |
 | The CV as a PDF | `cv-pdf/Chaim_Baskin_CV.tex`, then `assets/Chaim_Baskin_CV.pdf` |
 | Organisations shown as workplace badges | `data/orgs.yml` |
 | Menu, lab links, contact, footer, old-address redirects | `data/site.yml` |
 | Logos for the badges | `assets/img/logos/` |
-| Layout and wording of a page | `templates/pages/index.html`, `templates/pages/cv/index.html` |
+| An organisation's own mark on a link button | `assets/img/icons/<icon>.svg` (see `SOURCES.md` there) |
+| Layout and wording of a page | `templates/pages/`: `index.html` (home), `publications/`, `news/`, `talks/`, `cv/` |
 | Colours, type, spacing | `assets/css/site.css` (variables at the top) |
 
-The page order is: profile, About, News, Selected work, Publications, Recognition, Invited talks,
-Students, CV, Contact.
+The site has a page per menu item, like the lab's site:
+
+| Menu | Page | Shows |
+| --- | --- | --- |
+| About | home (`/`) | profile, About, the five latest news items, Selected work, Recognition, Students, CV button, Contact |
+| News | `news/` | every news item, by year |
+| Publications | `publications/` | every publication, with search and filters |
+| Talks | `talks/` | invited talks, by year |
+| Students | home, `#students` | a short text and links to the lab's People page |
+| CV | `cv/` | the full CV |
+
+Keep the home page short. A list that grows (publications, news, talks) belongs on its own page,
+with at most a short extract and a link on the home page. Old links that end in `#publications`
+or `#talks` are sent on to the new pages (`data-moved` in `templates/pages/index.html`).
 
 - **Profile** (the top): `themes` (the line above the name), `roles`, `lead` (the research statement
   beside the photo; `**bold**` marks what a reader should catch at a glance), `links` and `photo`,
@@ -44,8 +57,8 @@ Students, CV, Contact.
   repositories. To feature a paper, set `featured: true` on it (and make sure it has an `image`);
   nine cards fill three rows. `selected: true` is separate: it drives the "Selected" filter.
 - **Recognition** is `awards` in `data/cv.yml`.
-Invited talks come from `talks` in `data/cv.yml`, grouped by year. The CV section is
-just a button to the CV page (`/cv/`), which shows everything in `data/cv.yml`. Students are not
+Invited talks come from `talks` in `data/cv.yml`, grouped by year. The CV section of the home page
+is just a button to the CV page (`/cv/`), which shows everything in `data/cv.yml`. Students are not
 listed here: the Students section links to the People page of the INSIGHT Lab website, which is
 where students and alumni are kept (`people_url` in `data/site.yml`).
 
@@ -53,7 +66,7 @@ where students and alumni are kept (`people_url` in `data/site.yml`).
 
 ### Add a news item
 Add it at the **top** of `data/news.yml`. The file is shown in file order, newest first.
-The home page shows the first eight; the rest sit under "Earlier news".
+The home page shows the first five under "Latest news"; the News page shows them all.
 
 ```yaml
 - date: "2027-01"          # 2027, "2027-01" or 2027-01-23
@@ -170,7 +183,10 @@ Check the result by searching the PDF's text for those details, not only by look
 
 ### Link buttons, contact
 The buttons under the name are `links` in `data/profile.yml`; each has an `icon` (the list of
-names is in that file). The Contact section shows `contact.email` from `data/site.yml` and, if
+names is in that file). An icon is a simple drawn sign unless `assets/img/icons/<icon>.svg`
+exists, which is then used instead: that is how the alphaXiv button shows alphaXiv's own mark.
+Put only an organisation's own file there, unchanged, and note where it came from in
+`assets/img/icons/SOURCES.md`. The Contact section shows `contact.email` from `data/site.yml` and, if
 set, a second address in `contact.email_other`. There is deliberately no phone number on the
 site; it is only in the CV PDF.
 

@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m with context %}
+{% import "_cv_parts.html" as cvp with context %}
+{% set page_title = "Invited talks" %}
+{% set page_description = "Invited talks and lectures by Chaim Baskin, newest first: efficient world models and foundation models, graph neural networks, learning from noisy labels and efficient inference." %}
+{% block main %}
+<div class="wrap page-head">
+  <h1>Invited talks</h1>
+  <p>Lectures and seminars I was invited to give, newest first. A short bio for a talk announcement is on the <a href="{{ url('/#about') }}">About page</a>.</p>
+</div>
+<div class="wrap band" style="padding-top:0">
+  {{ cvp.talks_by_year(data.cv.talks, level=2) }}
+</div>
+{% endblock %}

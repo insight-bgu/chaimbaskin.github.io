@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m with context %}
+{% set profile = data.profile %}
+{% set page_title = "Publications" %}
+{% set page_description = "All " ~ publications|length ~ " publications of Chaim Baskin, newest first, with links to each paper, its code and its project page. Filter by type or year." %}
+{% set scholar = profile.links|selectattr('label', 'equalto', 'Google Scholar')|map(attribute='url')|first %}
+{% set semantic = profile.links|selectattr('label', 'equalto', 'Semantic Scholar')|map(attribute='url')|first %}
+{% set dblp = profile.links|selectattr('label', 'equalto', 'DBLP')|map(attribute='url')|first %}
+{% block main %}
+<div class="wrap page-head">
+  <h1>Publications</h1>
+  <p>{{ publications|length }} papers, newest first. Also on <a href="{{ scholar }}" rel="noopener">Google Scholar</a>, <a href="{{ semantic }}" rel="noopener">Semantic Scholar</a> and <a href="{{ dblp }}" rel="noopener">DBLP</a>.</p>
+</div>
+<div class="wrap band" style="padding-top:0">
+  {{ m.pub_browser(default_view='all', show_view=true, show_area=false, level=2) }}
+</div>
+{% endblock %}

@@ -12,7 +12,7 @@
   <div class="actions" style="margin-top:1.4rem">
     {% if profile.cv_pdf %}<a class="btn" href="{{ url(profile.cv_pdf) }}"{{ m.track('download/cv-pdf', 'CV (PDF)') }}>Download as PDF</a>{% endif %}
     <button class="btn btn--quiet" type="button" onclick="window.print()">Print or save as PDF</button>
-    <a class="btn btn--quiet" href="{{ url('/#publications') }}">Publications</a>
+    <a class="btn btn--quiet" href="{{ url('publications/') }}">Publications</a>
   </div>
 </div>
 
@@ -38,7 +38,7 @@
   <p class="prose">Current students and alumni are listed on the <a href="{{ site.lab.people_url }}" rel="noopener">INSIGHT Lab website</a>.</p>
 {% endcall %}
 {% call section('publications', 'Publications') %}
-  <p class="prose no-print">{{ publications|length }} publications, with links to papers and code, are on the <a href="{{ url('/#publications') }}">home page</a>.</p>
+  <p class="prose no-print">{{ publications|length }} publications, with links to papers and code, are on the <a href="{{ url('publications/') }}">publications page</a>.</p>
   {% for g in pub_years %}
   <section class="yeargroup" aria-label="{{ g.year }}" style="margin-top:1.6rem">
     <h3 class="yeargroup__label">{{ g.year }}</h3>
