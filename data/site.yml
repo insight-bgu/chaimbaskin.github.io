@@ -10,6 +10,13 @@ description: >-
   and Fundamental Research Lead at Decart. He develops models and algorithms that make AI efficient,
   with a special focus on world models, AI safety and large language models.
 
+# ---- Dark theme -----------------------------------------------------------------------------
+# The pages turn dark between these hours on the visitor's own clock (24-hour, `from` in the
+# evening, `until` in the morning), and for visitors whose device asks for dark pages. The
+# button in the header switches by hand; that choice holds for twelve hours. Delete this block
+# to keep the site light at all hours. The dark colours are in assets/css/site.css.
+night: {from: 19, until: 7}
+
 # ---- Addresses ------------------------------------------------------------------------------
 # Where this site is served. It goes into canonical links, the sitemap and the 404 page.
 # On GitHub the build takes the address from the repository's Pages settings, so it follows the

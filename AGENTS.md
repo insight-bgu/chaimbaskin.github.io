@@ -30,7 +30,8 @@ needs is here.
 | Logos for the badges | `assets/img/logos/` |
 | An organisation's own mark on a link button | `assets/img/icons/<icon>.svg` (see `SOURCES.md` there) |
 | Layout and wording of a page | `templates/pages/`: `index.html` (home), `publications/`, `news/`, `talks/`, `cv/` |
-| Colours, type, spacing | `assets/css/site.css` (variables at the top) |
+| Colours, type, spacing | `assets/css/site.css` (variables at the top; see "Dark theme" below) |
+| Hours of the dark theme | `data/site.yml` (`night`) |
 
 The site has a page per menu item, like the lab's site:
 
@@ -193,6 +194,26 @@ site; it is only in the CV PDF.
 ### Change the photo
 Put the picture in `assets/img/` and set `photo: assets/img/<file>.jpg` in `data/profile.yml`.
 
+## Dark theme
+
+The pages turn dark in the evening and at night, so that they do not glare. `night` in
+`data/site.yml` sets the hours (`{from: 19, until: 7}`, on the visitor's own clock). The pages are
+also dark for visitors whose device asks for dark pages, and the button at the top of every page
+switches by hand; that choice is kept for twelve hours, then the clock decides again. Delete the
+`night` block to keep the site light at all hours.
+
+- **Only colours change.** The dark colours are the block headed "dark theme" in
+  `assets/css/site.css`; they override the variables at the top of the file.
+- **Never write a fixed colour for text or a background** in a template or a new rule. Use the
+  variables: `--paper` and `--wash` for surfaces, `--ink` and `--ink-soft` for text, `--link`,
+  `--rule` and `--edge` for lines, `--field` inside a form control, `--on-ink` for text on an
+  ink-coloured button, `--on-signal` for text on the signal colour, `--plate` for the white card
+  behind a figure or a logo. A fixed colour looks right in one theme and breaks in the other.
+- **Figures and logos stay as they are.** They are drawn for white paper, so in the dark theme
+  they sit on a white card that is dimmed a little. No second version of a picture is needed.
+- After changing a colour, build and run `python scripts/check_accessibility.py`: it tests the
+  contrast of every page in both themes.
+
 ## Visit counting
 
 `analytics` in `data/site.yml` holds the GoatCounter code. Empty means nothing is counted. With a
@@ -217,7 +238,7 @@ added) and gives the day they were last checked. Keep it true:
 
 - After changing a template, `assets/css/site.css` or `assets/js/site.js`, build and run
   `python scripts/check_accessibility.py`. It tests every page at desktop size and at 320 pixels
-  wide, and goes through the main pages with the keyboard. Fix what it reports. When it passes,
+  wide, in the light and in the dark theme, and goes through the main pages with the keyboard. Fix what it reports. When it passes,
   set `accessibility.checked` and `accessibility.updated` to today's date.
 - A picture that carries information needs `alt` text that says what it shows. A picture that
   only decorates gets `alt=""`. A portrait on a person's own page is described ("Portrait of
