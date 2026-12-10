@@ -1,7 +1,10 @@
 % Chaim Baskin - public curriculum vitae.
-% Build:  pdflatex Chaim_Baskin_CV.tex   (run twice), then copy the PDF to assets/Chaim_Baskin_CV.pdf
+% Build:  sh cv-pdf/build.sh   (runs pdflatex three times and copies the PDF to assets/Chaim_Baskin_CV.pdf)
 % This is the PUBLIC version. Do not add a home address, a private phone number or a date of birth.
 % Add a grant only when Prof. Baskin asks for it.
+% A tagged PDF: a screen reader gets the reading order, the headings, the links and the language.
+% Keep \DocumentMetadata as the first command, and keep the heading tags in \cvsection and \cvsub.
+\DocumentMetadata{lang=en-US, pdfversion=1.7, testphase=phase-II}
 \documentclass[10pt,letterpaper]{article}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
@@ -21,9 +24,9 @@
 \makeatletter\@beginparpenalty=10000\makeatother
 \newif\ifcvhead % true right after a heading: no page break may follow it
 \newcommand{\cvkeep}[1]{\par\ifcvhead\else\vskip 0pt plus #1\baselineskip\penalty-300\vskip 0pt plus -#1\baselineskip\fi\global\cvheadfalse}
-\newcommand{\cvsection}[1]{\global\cvheadfalse\cvkeep{8}\vspace{9pt}{\bfseries\MakeUppercase{#1}}\par\nobreak\vspace{2.5pt}\hrule\nobreak\vspace{6pt}\global\cvheadtrue}
+\newcommand{\cvsection}[1]{\global\cvheadfalse\cvkeep{8}\vspace{9pt}{\tagpdfsetup{paratag=H2}\bfseries\MakeUppercase{#1}\par}\nobreak\vspace{2.5pt}\tagmcbegin{artifact}\hrule\tagmcend\nobreak\vspace{6pt}\global\cvheadtrue}
 \newcommand{\cvgap}{\par\vspace{7pt}}
-\newcommand{\cvsub}[1]{\cvkeep{5}\vspace{5pt}\hspace*{1.5em}\underline{#1}\par\nobreak\vspace{1pt}\global\cvheadtrue}
+\newcommand{\cvsub}[1]{\cvkeep{5}\vspace{5pt}{\tagpdfsetup{paratag=H3}\hspace*{1.5em}\underline{#1}\par}\nobreak\vspace{1pt}\global\cvheadtrue}
 \newenvironment{cvblock}{\global\cvheadfalse\begin{list}{}{\leftmargin=1.5em\rightmargin=0pt\topsep=0pt\partopsep=0pt\parsep=0pt\itemsep=0pt}\item[]}{\end{list}}
 % degree line: bold title, italic dates
 \newcommand{\cvdegree}[2]{\textbf{#1}\hfill\textit{#2}\par}
@@ -40,7 +43,7 @@
 
 \begin{document}
 
-\begin{center}{\LARGE\bfseries CHAIM BASKIN}\end{center}
+\begin{center}\tagpdfsetup{paratag=H1}{\LARGE\bfseries CHAIM BASKIN}\end{center}
 \vspace{2pt}
 \textbf{Address:} School of Electrical \& Computer Engineering, Ben-Gurion University of the Negev, Building 33, Room 105,\\
 \hspace*{4.4em}David Ben-Gurion Blvd.\ 1, Beer-Sheva 8410501, Israel.\\

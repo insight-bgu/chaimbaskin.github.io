@@ -20,7 +20,7 @@
         {% for l in profile.links %}<li><a href="{{ l.url }}" rel="noopener me">{{ m.icon(l.icon or 'link') }}{{ l.label }}</a></li>{% endfor %}
       </ul>
     </div>
-    <div class="profile__figure">{{ m.avatar(profile.name, profile.photo, 'profile__photo') }}</div>
+    <div class="profile__figure">{{ m.avatar(profile.name, profile.photo, 'profile__photo', alt='Portrait of ' ~ profile.name) }}</div>
   </section>
 </div>
 

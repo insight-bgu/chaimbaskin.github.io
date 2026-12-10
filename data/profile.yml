@@ -22,7 +22,7 @@ roles:
   - org: bgu
     text: "Assistant Professor (Senior Lecturer), [School of Electrical & Computer Engineering](https://www.bgu.ac.il/en/u/faculties/engineering/departments/school-of-electrical-and-computer-engineering/), Ben-Gurion University of the Negev"
   - org: insight
-    text: "Head of the [INSIGHT Lab](https://gabrieleserussi.github.io/insight-bgu.github.io/)"
+    text: "Head of the [INSIGHT Lab]({lab}/)"
   - org: decart
     text: "Fundamental Research Lead, [Decart](https://decart.ai)"
 
@@ -47,7 +47,7 @@ bio:
     I am an Assistant Professor (Senior Lecturer) at the
     [School of Electrical & Computer Engineering](https://www.bgu.ac.il/en/u/faculties/engineering/departments/school-of-electrical-and-computer-engineering/),
     [Ben-Gurion University of the Negev](https://www.bgu.ac.il/en/), where I head the
-    [INSIGHT Lab](https://gabrieleserussi.github.io/insight-bgu.github.io/),
+    [INSIGHT Lab]({lab}/),
     and Fundamental Research Lead at [Decart](https://decart.ai).
   - >-
     I received my Ph.D. in Computer Science from the [Technion](https://www.technion.ac.il/en/) in 2021,
@@ -88,7 +88,7 @@ interests:
   - Computer vision
 
 students: >-
-  My students and postdocs work in the [INSIGHT Lab](https://gabrieleserussi.github.io/insight-bgu.github.io/) at Ben-Gurion University,
+  My students and postdocs work in the [INSIGHT Lab]({lab}/) at Ben-Gurion University,
   several of them co-advised with colleagues at the [Technion](https://www.technion.ac.il/en/) and [Tel Aviv University](https://english.tau.ac.il/). The lab's website
   lists everyone, with their research topics and where our alumni are now.
 hiring: >-

@@ -10,11 +10,23 @@ description: >-
   and Fundamental Research Lead at Decart. He develops models and algorithms that make AI efficient,
   with a special focus on world models, AI safety and large language models.
 
-# Address the site is served from. Used for canonical links and the sitemap.
-# When the bgu.ac.il domain points here, change `url` and uncomment `cname`
-# (see "Move chaimbaskin.bgu.ac.il to this site" in the README).
+# ---- Addresses ------------------------------------------------------------------------------
+# Where this site is served. It goes into canonical links, the sitemap and the 404 page.
+# On GitHub the build takes the address from the repository's Pages settings, so it follows the
+# repository when it moves to another owner or gets its own domain; this line is what a build on
+# your own computer uses. Keep it true anyway.
 url: https://gabrieleserussi.github.io/chaimbaskin.github.io
 # cname: chaimbaskin.bgu.ac.il
+
+# The other site this one links to. Write {lab} in data/ wherever a link goes there, for
+# example [INSIGHT Lab]({lab}/). The build works the address out:
+#   repo    its GitHub repository; the address is the GitHub Pages address under the same owner
+#           as this repository, so nothing changes here when both move together
+#   domain  its own domain, once it has one. Uncomment the line when that domain points at it.
+sites:
+  lab:
+    repo: insight-bgu.github.io
+    # domain: insight.bgu.ac.il
 
 # Author names shown in bold in the publication list (written exactly as in publications.yml).
 highlight_authors: ["C. Baskin"]
@@ -28,14 +40,14 @@ nav:
   - {label: CV, href: cv/}
 
 nav_external:
-  - {label: INSIGHT Lab, href: "https://gabrieleserussi.github.io/insight-bgu.github.io/"}
+  - {label: INSIGHT Lab, href: "{lab}/"}
 
 # The lab website. The Students section and several links point here.
 lab:
   name: INSIGHT Lab
-  url: "https://gabrieleserussi.github.io/insight-bgu.github.io/"
-  people_url: "https://gabrieleserussi.github.io/insight-bgu.github.io/team/"
-  join_url: "https://gabrieleserussi.github.io/insight-bgu.github.io/join-us/"
+  url: "{lab}/"
+  people_url: "{lab}/team/"
+  join_url: "{lab}/join-us/"
 
 contact:
   name: Chaim Baskin
@@ -59,10 +71,10 @@ footer:
         - {label: Publications, href: "/#publications"}
         - {label: Students, href: "/#students"}
         - {label: CV, href: cv/}
-        - {label: Accessibility, href: accessibility-info/}
+        - {label: Accessibility statement, href: accessibility-info/}
     - title: Elsewhere
       links:
-        - {label: INSIGHT Lab, href: "https://gabrieleserussi.github.io/insight-bgu.github.io/"}
+        - {label: INSIGHT Lab, href: "{lab}/"}
         - {label: Google Scholar, href: "https://scholar.google.com/citations?user=lfWCxJYAAAAJ"}
         - {label: Semantic Scholar, href: "https://www.semanticscholar.org/author/Chaim-Baskin/46906102"}
         - {label: DBLP, href: "https://dblp.org/pid/205/2308.html"}
@@ -71,7 +83,25 @@ footer:
         - {label: X, href: "https://x.com/ChaimBaskin"}
 
 # Addresses from the previous site that should keep working.
+# ---- Accessibility statement (the page accessibility-info/) ----------------------------------
+# The statement's wording is in templates/_accessibility.html; these are its facts.
+#   checked  the day the accessibility checks were last run on the built site
+#   updated  the day the statement or these facts last changed
+# Change both whenever the checks are rerun.
+accessibility:
+  updated: 10 December 2026
+  checked: 10 December 2026
+  about: This is the website of Chaim Baskin, a faculty member at Ben-Gurion University of the Negev.
+  contact: ""
+  visit_title: Visiting my office
+  visit: >-
+    My office is in Building 33, Room 105, at the School of Electrical & Computer Engineering
+    of Ben-Gurion University of the Negev in Beer-Sheva.
+  university_statement: "https://www.bgu.ac.il/en/general/accessibility/"
+
 redirects:
+  accessibility-statement: accessibility-info/
+  accessibility: accessibility-info/
   about-me: "/#about"
   talks: "/#talks"
   teaching: "cv/#teaching"

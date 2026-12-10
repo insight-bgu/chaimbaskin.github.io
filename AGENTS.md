@@ -149,9 +149,15 @@ Its source is `cv-pdf/Chaim_Baskin_CV.tex`, a single LaTeX file. To change the P
    Research Grants, Publications, Talks, Professional Activities, Research Students.
    Publications are numbered lists, newest first (`J` journals, `C` conferences, `W` workshops,
    `P` preprints): add a new paper as the first `\item` of its list and the numbers follow.
-2. Run `sh cv-pdf/build.sh` (needs `pdflatex`; any TeX Live with `lmodern` and `enumitem`).
-   It compiles twice and copies the result to `assets/Chaim_Baskin_CV.pdf`.
+2. Run `sh cv-pdf/build.sh` (needs `pdflatex` from TeX Live 2023 or later, with `lmodern`,
+   `enumitem` and `tagpdf`). It compiles three times and copies the result to
+   `assets/Chaim_Baskin_CV.pdf`.
 3. Open the PDF and check the pages you changed.
+
+The PDF is tagged, so a screen reader gets its headings, reading order and links. That comes
+from `\DocumentMetadata` on the first line of the `.tex` file and the heading tags inside
+`\cvsection` and `\cvsub`: keep them, and check with `pdfinfo assets/Chaim_Baskin_CV.pdf` that
+the result still says `Tagged: yes`.
 
 The website's CV page comes from `data/cv.yml`, not from this file: change both.
 
@@ -175,7 +181,40 @@ Put the picture in `assets/img/` and set `photo: assets/img/<file>.jpg` in `data
 
 `analytics` in `data/site.yml` holds the GoatCounter code. Empty means nothing is counted. With a
 code, every page view is counted without cookies, clicks on paper links and on the CV download
-are counted as events, and the Accessibility page gains a short privacy note.
+are counted as events, and the accessibility statement gains a short privacy note.
+
+## Addresses
+
+Never write the address of this site or of the lab's site into `data/` or a template.
+Links inside the site are relative (`cv/`, `accessibility-info/`). A link to the lab's
+site is written `{lab}/...`; the build fills in the address from `sites` in `data/site.yml`.
+This site's own address comes from GitHub Pages when the site is published, so both keep working
+when the repositories move to another owner or to their own domains (see "Publishing" in the
+README).
+
+## Accessibility
+
+The site has an accessibility statement (`accessibility-info/`, wording in
+`templates/_accessibility.html`, facts under `accessibility` in `data/site.yml`). It says the
+pages meet Israeli Standard 5568 at level AA (WCAG 2.0, plus the level AA criteria WCAG 2.1
+added) and gives the day they were last checked. Keep it true:
+
+- After changing a template, `assets/css/site.css` or `assets/js/site.js`, build and run
+  `python scripts/check_accessibility.py`. It tests every page at desktop size and at 320 pixels
+  wide, and goes through the main pages with the keyboard. Fix what it reports. When it passes,
+  set `accessibility.checked` and `accessibility.updated` to today's date.
+- A picture that carries information needs `alt` text that says what it shows. A picture that
+  only decorates gets `alt=""`. A portrait on a person's own page is described ("Portrait of
+  ..."); in a list where the name stands next to it, it stays silent.
+- A link says where it goes. Links that repeat for every paper or person already carry the
+  title or name for screen readers; keep the `visually-hidden` span when editing those macros.
+- Text needs a contrast of 4.5:1 against its background (3:1 for large text and for the outline
+  of a form control). Do not remove the focus outline, and do not add anything that moves by
+  itself without a pause button.
+- Do not paste a third-party accessibility widget or any other outside script into the pages
+  unless Prof. Baskin asks for it.
+- If something becomes inaccessible and cannot be fixed at once, say so under "Known
+  limitations" in the statement, with the alternative.
 
 ## Search engines and AI assistants
 
