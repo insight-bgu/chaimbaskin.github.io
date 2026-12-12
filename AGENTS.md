@@ -229,6 +229,12 @@ This site's own address comes from GitHub Pages when the site is published, so b
 when the repositories move to another owner or to their own domains (see "Publishing" in the
 README).
 
+Every address is https. Links in `data/` are written with `https://`; the build stops on a
+plain `http://` link and names it. `sites.lab.domain` in `data/site.yml` makes links to
+the lab's site go straight to its https address. A visitor who arrives on this site over http
+is moved to https by one line at the top of `templates/base.html`, and canonical links and the
+sitemap always say https (`url` in `data/site.yml`).
+
 ## Accessibility
 
 The site has an accessibility statement (`accessibility-info/`, wording in
@@ -246,7 +252,9 @@ added) and gives the day they were last checked. Keep it true:
 - A link says where it goes. Links that repeat for every paper or person already carry the
   title or name for screen readers; keep the `visually-hidden` span when editing those macros.
 - Text needs a contrast of 4.5:1 against its background (3:1 for large text and for the outline
-  of a form control). Do not remove the focus outline, and do not add anything that moves by
+  of a form control). The grey hint inside an empty search field counts as text: its colour is
+  set in `assets/css/site.css` (`::placeholder`), because the browser's own grey is too faint
+  in the dark theme, and the check measures it. Do not remove the focus outline, and do not add anything that moves by
   itself without a pause button.
 - Do not paste a third-party accessibility widget or any other outside script into the pages
   unless Prof. Baskin asks for it.

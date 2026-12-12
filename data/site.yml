@@ -21,19 +21,20 @@ night: {from: 19, until: 7}
 # Where this site is served. It goes into canonical links, the sitemap and the 404 page.
 # On GitHub the build takes the address from the repository's Pages settings, so it follows the
 # repository when it moves to another owner or gets its own domain; this line is what a build on
-# your own computer uses. Keep it true anyway.
-url: https://insight-bgu.github.io/chaimbaskin.github.io
-# cname: chaimbaskin.bgu.ac.il
+# your own computer uses. Keep it true anyway, and keep it https: when GitHub reports this same
+# address with http (a custom domain before "Enforce HTTPS" is ticked), the build keeps https.
+url: https://chaimbaskin.bgu.ac.il
 
 # The other site this one links to. Write {lab} in data/ wherever a link goes there, for
 # example [INSIGHT Lab]({lab}/). The build works the address out:
 #   repo    its GitHub repository; the address is the GitHub Pages address under the same owner
 #           as this repository, so nothing changes here when both move together
-#   domain  its own domain, once it has one. Uncomment the line when that domain points at it.
+#   domain  its own domain. When this line is there it wins, and links go straight to
+#           https://<domain>; without it they go to the GitHub Pages address of `repo`.
 sites:
   lab:
     repo: insight-bgu.github.io
-    # domain: insight.bgu.ac.il
+    domain: insight.bgu.ac.il
 
 # Author names shown in bold in the publication list (written exactly as in publications.yml).
 highlight_authors: ["C. Baskin"]
@@ -99,8 +100,8 @@ footer:
 #   updated  the day the statement or these facts last changed
 # Change both whenever the checks are rerun.
 accessibility:
-  updated: 10 December 2026
-  checked: 10 December 2026
+  updated: 12 December 2026
+  checked: 12 December 2026
   about: This is the website of Chaim Baskin, a faculty member at Ben-Gurion University of the Negev.
   contact: ""
   visit_title: Visiting my office
