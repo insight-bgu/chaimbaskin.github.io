@@ -1,9 +1,18 @@
 # Curriculum vitae, shown on the page at /cv/. The home page only has a button that leads there.
 # `org` is an id from orgs.yml and gives the entry its workplace badge.
+# `details` (optional) is a short list of what the role involved, shown under the position.
 
 positions:
   - {title: Assistant Professor (Senior Lecturer), place: "School of Electrical & Computer Engineering, Ben-Gurion University of the Negev", years: "2024–present", org: bgu}
-  - {title: Fundamental Research Lead, place: "Decart", years: "2026–present", org: decart}
+  - title: Head of Fundamental Research
+    place: "Decart"
+    years: "Jan–Dec 2026"
+    org: decart
+    details:
+      - Founded the company's fundamental research group, covering the path from fundamental research publications to integration in production technology.
+      - Led the company's academic efforts.
+      - Provided research and technology consulting across the company.
+      - Delivered research solutions within the company.
   - {title: Visiting Assistant Professor, place: "Faculty of Data and Decision Sciences and Taub Faculty of Computer Science, Technion", years: "2023–2026", org: technion}
   - {title: Scientific Advisor, place: "Bosch Center for Artificial Intelligence. Foundation-model fine-tuning for autonomous perception.", years: "2025–2026", org: bosch}
   - {title: Visiting Academic Scholar, place: "Department of Cybernetics, Faculty of Electrical Engineering, Czech Technical University in Prague", years: "2023", org: ctu}

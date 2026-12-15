@@ -23,8 +23,6 @@ roles:
     text: "Assistant Professor (Senior Lecturer), [School of Electrical & Computer Engineering](https://www.bgu.ac.il/en/u/faculties/engineering/departments/school-of-electrical-and-computer-engineering/), Ben-Gurion University of the Negev"
   - org: insight
     text: "Head of the [INSIGHT Lab]({lab}/)"
-  - org: decart
-    text: "Fundamental Research Lead, [Decart](https://decart.ai)"
 
 # The link buttons under the name. `icon` is one of: mail, scholar, book, list, review, chat, id,
 # code, briefcase, megaphone, file, globe, link. To show your own picture instead of one of these
@@ -47,15 +45,15 @@ bio:
     I am an Assistant Professor (Senior Lecturer) at the
     [School of Electrical & Computer Engineering](https://www.bgu.ac.il/en/u/faculties/engineering/departments/school-of-electrical-and-computer-engineering/),
     [Ben-Gurion University of the Negev](https://www.bgu.ac.il/en/), where I head the
-    [INSIGHT Lab]({lab}/),
-    and Fundamental Research Lead at [Decart](https://decart.ai).
+    [INSIGHT Lab]({lab}/).
   - >-
     I received my Ph.D. in Computer Science from the [Technion](https://www.technion.ac.il/en/) in 2021,
     advised by [Alex Bronstein](https://bron.cs.technion.ac.il/) and
     [Avi Mendelson](https://t3.technion.ac.il/researcher/mendelson-avi/), with a thesis on designing deep
     neural networks for efficient and robust inference. I stayed at the Technion's Center for Intelligent
     Systems as a postdoctoral associate and then as Senior Research Associate and Principal Investigator,
-    and joined [Ben-Gurion University](https://www.bgu.ac.il/en/) in 2024.
+    and joined [Ben-Gurion University](https://www.bgu.ac.il/en/) in 2024. From January to December 2026
+    I was also Head of Fundamental Research at [Decart](https://decart.ai).
   - >-
     I am an Action Editor for [TMLR](https://jmlr.org/tmlr/) and an Area Chair for
     [NeurIPS](https://neurips.cc/), [ICLR](https://iclr.cc/), [ICML](https://icml.cc/),
@@ -67,11 +65,12 @@ bio:
 # search engines and AI assistants quote. Keep it in step with `bio` above.
 bio_short: >-
   Chaim Baskin is an Assistant Professor (Senior Lecturer) at the School of Electrical & Computer
-  Engineering, Ben-Gurion University of the Negev, where he heads the INSIGHT Lab, and Fundamental
-  Research Lead at Decart. His research asks how to make AI efficient enough to work in the real
+  Engineering, Ben-Gurion University of the Negev, where he heads the INSIGHT Lab. His research
+  asks how to make AI efficient enough to work in the real
   world through better models and algorithms, with a special focus on world models, AI safety and
   large language models; it also covers foundation models and graph neural networks. He received his Ph.D. in Computer Science from the Technion in
-  2021, advised by Alex Bronstein and Avi Mendelson. He is an Action Editor for TMLR, an Area Chair
+  2021, advised by Alex Bronstein and Avi Mendelson. From January to December 2026 he was Head of
+  Fundamental Research at Decart. He is an Action Editor for TMLR, an Area Chair
   for NeurIPS, ICLR, ICML, ACL Rolling Review, WACV and Learning on Graphs, a Senior Member of the
   IEEE and a member of ELLIS.
 

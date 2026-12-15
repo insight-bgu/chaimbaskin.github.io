@@ -9,6 +9,7 @@
     <div>
       <p class="timeline__what">{{ p.title }}</p>
       <p class="timeline__where">{{ p.place }}</p>
+      {% if p.details %}<ul class="timeline__details">{% for d in p.details %}<li>{{ d }}</li>{% endfor %}</ul>{% endif %}
     </div>
     <p class="timeline__when">{{ p.years }}</p>
   </li>

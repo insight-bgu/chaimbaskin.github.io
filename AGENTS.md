@@ -137,6 +137,11 @@ Add a grant only when Prof. Baskin asks for it. Do not copy grants over from ano
 Add a line to the matching list in `data/cv.yml`, newest first. If the position is a current role, add it to
 `roles` in `data/profile.yml` as well, and mention it in the bio if it matters.
 
+A position can say what the role involved: add `details`, a short list of plain statements,
+and it is shown under the position on the CV page (see the Decart entry in `data/cv.yml`).
+A role that has ended leaves `roles` in `data/profile.yml`, the first paragraph of the bio and
+`works_for` in `data/site.yml`, and stays in `data/cv.yml` with its end date.
+
 A talk can carry links, all optional:
 
 ```yaml

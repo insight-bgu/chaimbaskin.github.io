@@ -6,8 +6,8 @@ title_suffix: Ben-Gurion University of the Negev
 title_home: Chaim Baskin | Assistant Professor, Ben-Gurion University
 brand: {name: Chaim Baskin}
 description: >-
-  Chaim Baskin is an Assistant Professor at Ben-Gurion University of the Negev, head of the INSIGHT Lab
-  and Fundamental Research Lead at Decart. He develops models and algorithms that make AI efficient,
+  Chaim Baskin is an Assistant Professor at Ben-Gurion University of the Negev and head of the
+  INSIGHT Lab. He develops models and algorithms that make AI efficient,
   with a special focus on world models, AI safety and large language models.
 
 # ---- Dark theme -----------------------------------------------------------------------------
@@ -67,8 +67,7 @@ contact:
     - Building 33, Room 105
     - David Ben-Gurion Blvd. 1, Beer-Sheva 8410501, Israel
   email: chaimbaskin@bgu.ac.il
-  # A second address shown under Contact.
-  email_other: {label: Decart, address: chaim@decart.ai}
+  # A second address can be shown under Contact: email_other: {label: Where, address: name@example.com}
   # No phone number on the website (it is in the CV PDF only).
 
 footer:
@@ -100,8 +99,8 @@ footer:
 #   updated  the day the statement or these facts last changed
 # Change both whenever the checks are rerun.
 accessibility:
-  updated: 12 December 2026
-  checked: 14 December 2026
+  updated: 15 December 2026
+  checked: 15 December 2026
   about: This is the website of Chaim Baskin, a faculty member at Ben-Gurion University of the Negev.
   contact: ""
   visit_title: Visiting my office
@@ -128,7 +127,7 @@ schema:
   family_name: Baskin
   job_title: Assistant Professor (Senior Lecturer)
   x_handle: "@ChaimBaskin"
-  works_for: [bgu, insight, decart]     # ids from orgs.yml
+  works_for: [bgu, insight]     # ids from orgs.yml
   alumni_of: [technion]
 
 # Profiles elsewhere, declared as the same person as this site.

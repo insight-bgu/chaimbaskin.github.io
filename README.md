@@ -1,7 +1,7 @@
 # Chaim Baskin's website
 
-Personal academic website of Chaim Baskin (Ben-Gurion University of the Negev, INSIGHT Lab,
-Decart). A static site: content in YAML files, a small Python script that turns it into HTML,
+Personal academic website of Chaim Baskin (Ben-Gurion University of the Negev, INSIGHT Lab).
+A static site: content in YAML files, a small Python script that turns it into HTML,
 and a GitHub Actions workflow that publishes it on GitHub Pages.
 
 To update content (news, papers, CV), read **[AGENTS.md](AGENTS.md)**.
