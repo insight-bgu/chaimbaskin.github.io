@@ -38,7 +38,9 @@
 \newenvironment{cvrows}[1]{\global\cvheadfalse\begin{list}{}{\labelwidth=#1\labelsep=1.2em\leftmargin=\dimexpr1.5em+#1+1.2em\relax\topsep=1pt\partopsep=0pt\parsep=0pt\itemsep=1.5pt\let\makelabel\cvrowlabel}}{\end{list}}
 \newcommand{\cvtalk}[1]{\cvkeep{3}\begin{cvblock}``#1''\end{cvblock}\nobreak\vspace{1pt}}
 % numbered publication list; the argument is the label prefix (J, C, W, P ...)
-\newenvironment{cvpubs}[1]{\global\cvheadfalse\begin{enumerate}[label=#1\arabic*, labelwidth=2.4em, leftmargin=3.5em, labelsep=0.8em, align=right, itemsep=3.2pt, topsep=4pt, parsep=0pt]}{\end{enumerate}}
+% A plain list rather than enumitem's enumerate: LaTeX's tagging code (phase-II, 2025 on) replaces enumerate and rejects enumitem's keys.
+\newcounter{cvpub}
+\newenvironment{cvpubs}[1]{\global\cvheadfalse\begin{list}{#1\arabic{cvpub}}{\usecounter{cvpub}\labelwidth=2.4em\leftmargin=3.5em\labelsep=0.8em\topsep=4pt\partopsep=0pt\parsep=0pt\itemsep=3.2pt\def\makelabel##1{\hfill##1}}}{\end{list}}
 \newenvironment{cvlines}{\global\cvheadfalse\begin{list}{}{\leftmargin=1.5em\topsep=1pt\partopsep=0pt\parsep=0pt\itemsep=2.5pt}}{\end{list}}
 
 \begin{document}
@@ -175,10 +177,6 @@ Braude College, Karmiel, Israel.
 Total number of citations of all articles (according to Google Scholar): 1,808 (December 2026)\\
 H-index (according to Google Scholar): 17 (December 2026)
 \end{cvblock}
-\cvsub{Under-Review Submissions}
-\begin{cvpubs}{U}
-  \item M.~Aslianskyi, K.~Aberman, C.~Baskin, and O.~Patashnik, \textbf{Learning a Spatial Memory Codec for Video World Models}, manuscript under review, 2026.
-\end{cvpubs}
 \cvsub{Published Journal Papers}
 \begin{cvpubs}{J}
   \item J.~Fhima, J.~Van Eijgen, L.~Beeckmans, T.~Jacobs, M.~Freiman, L.~F.~Nakayama, I.~Stalmans, C.~Baskin, and J.~Behar, \textbf{Enhancing Retinal Vessel Segmentation Generalization via Layout-Aware Generative Modelling}, accepted to \textit{Machine Learning: Health}, 2026.
