@@ -63,7 +63,7 @@
   year: 2027
   type: conference
   areas: [world-models, efficient-learning]
-  links: {openreview: "https://openreview.net/forum?id=C68dkCRT6J"}
+  links: {arxiv: "https://arxiv.org/abs/2612.36761", openreview: "https://openreview.net/forum?id=C68dkCRT6J", project: "https://aslyansky-m.github.io/spatial-memory-codec/"}
   image: assets/img/pubs/spatial-memory-codec.jpg
   summary: >-
     When a video world model returns to a place, it has to recall what it saw there long
@@ -71,6 +71,28 @@
     indexed by landmarks that record where and when each was observed, and a reader that
     retrieves only the entries relevant to each generated view. Revisits stay consistent through
     viewpoint changes and full U-turns, with retrieval from nearly two hours of observations.
+  abstract: >-
+    Generative video world models are emerging as a foundation for interactive agents,
+    simulators, and creative tools that synthesize visual trajectories through spatial
+    environments. Scaling such models to long trajectories requires more than local temporal
+    coherence: when a place is revisited, the model must recover visual information from
+    much earlier observations. Since keeping all observations in the model's context is not
+    scalable, the model needs a long-term memory that preserves useful visual information
+    while keeping storage compact and retrieval efficient. Existing approaches summarize
+    history into a fixed-size state, retain a growing archive, or rely on explicit 3D
+    reconstruction. These choices can lose important visual information, incur high storage
+    and retrieval costs, or require handcrafted update rules. We introduce a learned spatial
+    memory codec that stores history in compact learned entries. These entries are retrieved
+    by a reader through a hierarchical, pose-indexed mechanism that efficiently selects
+    those most relevant to each generated view. Specifically, each video chunk is compressed
+    into a small set of entries, each paired with a compact index representation that we
+    call a landmark. Each landmark summarizes its corresponding entry and records where and
+    when it was observed. To form the generation context, the reader first selects a
+    fixed-size set of the most relevant landmarks and then uses only their corresponding
+    entries. We show that our memory codec balances compact storage, efficient retrieval,
+    and consistent generation across challenging revisits, including viewpoint changes and
+    full U-turns. We further demonstrate retrieval from nearly two hours of observations,
+    far beyond the training horizon.
 
 - id: on-the-spot
   title: "On the SPOT: Enhancing Speculative Decoding for Diffusion Language Models via Commit-Order Prediction"
